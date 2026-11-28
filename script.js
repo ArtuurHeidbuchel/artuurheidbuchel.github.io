@@ -31,7 +31,7 @@ fetch(rss2jsonUrl)
     .catch(error => {
         console.error('Error fetching Letterboxd:', error);
         const titleEl = document.getElementById('letterboxd-title');
-        titleEl.textContent = 'Failed to load';
+        titleEl.textContent = 'See on Letterboxd ↗';
         titleEl.classList.remove('is-loading');
         document.getElementById('letterboxd-img').classList.remove('is-loading');
     });
@@ -73,13 +73,13 @@ if (lastfmApiKey !== 'YOUR_API_KEY_HERE') {
         .catch(error => {
             console.error('Error fetching Last.fm:', error);
             const artistEl = document.getElementById('lastfm-artist');
-            artistEl.textContent = 'Failed to load';
+            artistEl.textContent = 'See on last.fm ↗';
             artistEl.classList.remove('is-loading');
             document.getElementById('lastfm-img').classList.remove('is-loading');
         });
 } else {
     const artistEl = document.getElementById('lastfm-artist');
-    artistEl.textContent = 'API key needed';
+    artistEl.textContent = 'See on last.fm ↗';
     artistEl.classList.remove('is-loading');
     document.getElementById('lastfm-img').classList.remove('is-loading');
 }
@@ -107,78 +107,94 @@ fetch('./storygraph.json')
     .catch(error => {
         console.log('Storygraph scraper hasn\'t run yet:', error);
         const titleEl = document.getElementById('storygraph-title');
-        titleEl.textContent = 'Waiting for GitHub Action...';
+        titleEl.textContent = 'See on Storygraph ↗';
         titleEl.classList.remove('is-loading');
         document.getElementById('storygraph-img').classList.remove('is-loading');
     });
 
 /*
- * Scrolling photography strip.
+ * Collage photo rotation.
  *
- * Markup: <div class="strip" data-strip><div class="strip-track"> <figure class="strip-item">…</figure> … </div></div>
- *
- * The items are moved into a group; the group is repeated until it is at least as wide as the screen,
- * then the whole group is duplicated once. CSS slides the track by exactly -50%, so the loop is seamless
- * at any screen width. Speed stays constant (px per second) no matter how many photos there are.
+ * Every few seconds one of the photo frames in the hero (figure.photo) cross-fades to another
+ * of my photographs that isn't currently on screen. Add photos to PHOTOS below; `place` is optional
+ * and shows as a small caption chip on the frame.
  */
 (function () {
     'use strict';
 
-    var SPEED = 45; // pixels per second; lower = slower
+    var PHOTOS = [
+        { src: 'images/GameBoyBrussel.png', place: 'Brussels · Game Boy Camera' },
+        { src: 'images/MaltaChurch.jpg',    place: 'Malta' },
+        { src: 'images/Sea.JPG' },
+        { src: 'images/FloodFlower.JPG' },
+        { src: 'images/FranceCat.jpg',      place: 'France' },
+        { src: 'images/Diepenbeek.jpg',     place: 'Diepenbeek' },
+        { src: 'images/ScaryBird.JPG' },
+        { src: 'images/Flower.jpg' },
+        { src: 'images/Bench.PNG' },
+        { src: 'images/AlsoABird.JPG' },
+        { src: 'images/DogSea.JPG' },
+        { src: 'images/SeaDog.JPG' },
+        { src: 'images/Bird.JPG' },
+        { src: 'images/Poppy.jpg' }
+    ];
+    var INTERVAL = 3500; // ms between swaps
+    var FADE = 1200;     // must match .photo img transition in style.css
 
-    document.querySelectorAll('[data-strip]').forEach(function (strip) {
-        var track = strip.querySelector('.strip-track');
-        if (!track) return;
+    var frames = Array.prototype.slice.call(document.querySelectorAll('.hero .photo'));
+    if (!frames.length) return;
 
-        var originals = Array.prototype.slice.call(track.children);
-        if (!originals.length) return;
+    function byPath(src) {
+        for (var i = 0; i < PHOTOS.length; i++) if (PHOTOS[i].src === src) return PHOTOS[i];
+        return { src: src };
+    }
 
-        function build() {
-            var group = document.createElement('div');
-            group.className = 'strip-group';
-            originals.forEach(function (el) { group.appendChild(el); });
+    function setChip(frame, photo) {
+        var chip = frame.querySelector('.chip');
+        if (!photo.place) { if (chip) chip.remove(); return; }
+        if (!chip) { chip = document.createElement('span'); chip.className = 'chip'; frame.appendChild(chip); }
+        chip.textContent = photo.place;
+    }
 
-            track.textContent = '';
-            track.appendChild(group);
+    frames.forEach(function (f) { setChip(f, byPath(f.dataset.photo)); });
 
-            // width of one set of photos
-            var setWidth = group.getBoundingClientRect().width || 1;
-            var reps = Math.max(1, Math.ceil(window.innerWidth / setWidth));
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (PHOTOS.length <= frames.length) return;
 
-            // repeat the set until one group covers the screen (clones are hidden from assistive tech)
-            for (var r = 1; r < reps; r++) {
-                originals.forEach(function (el) {
-                    var c = el.cloneNode(true);
-                    c.setAttribute('aria-hidden', 'true');
-                    group.appendChild(c);
-                });
-            }
+    var last = null;
+    var busy = false;
 
-            // the second group is what the track slides into
-            var twin = group.cloneNode(true);
-            twin.setAttribute('aria-hidden', 'true');
-            track.appendChild(twin);
+    function swap() {
+        if (busy || document.hidden) return;
+        var shown = frames.map(function (f) { return f.dataset.photo; });
+        var pool = PHOTOS.filter(function (p) { return shown.indexOf(p.src) === -1; });
+        var candidates = frames.filter(function (f) { return f !== last && !f.matches(':hover'); });
+        if (!pool.length || !candidates.length) return;
 
-            var groupWidth = group.getBoundingClientRect().width;
-            strip.style.setProperty('--speed', Math.round(groupWidth / SPEED) + 's');
-            return reps;
-        }
+        var frame = candidates[Math.floor(Math.random() * candidates.length)];
+        var photo = pool[Math.floor(Math.random() * pool.length)];
+        busy = true;
 
-        var currentReps = build();
+        var next = new Image();
+        next.alt = '';
+        next.className = 'incoming';
+        next.onload = function () {
+            var old = frame.querySelectorAll('img');
+            setChip(frame, photo);
+            frame.insertBefore(next, frame.querySelector('.chip'));
+            frame.dataset.photo = photo.src;
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () { next.classList.remove('incoming'); });
+            });
+            setTimeout(function () {
+                old.forEach(function (o) { o.remove(); });
+                busy = false;
+            }, FADE);
+            last = frame;
+        };
+        next.onerror = function () { busy = false; };
+        next.src = photo.src;
+    }
 
-        // rebuild only when the screen grows enough to need more repeats
-        var timer;
-        window.addEventListener('resize', function () {
-            clearTimeout(timer);
-            timer = setTimeout(function () {
-                var group = track.querySelector('.strip-group');
-                if (!group) return;
-                var setWidth = group.getBoundingClientRect().width / currentReps;
-                var needed = Math.max(1, Math.ceil(window.innerWidth / setWidth));
-                if (needed > currentReps) {
-                    currentReps = build(); // build() re-collects the original nodes itself
-                }
-            }, 200);
-        });
-    });
+    setInterval(swap, INTERVAL);
 })();
