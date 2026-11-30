@@ -2,7 +2,7 @@ name: Scrape Storygraph
 
 on:
   schedule:
-    - cron: '0 0 * * 0' # Runs twice a day (Midnight and Noon UTC)
+    - cron: '0 0 * * 0' # weekly, Sunday 00:00 UTC
   workflow_dispatch:
 
 jobs:

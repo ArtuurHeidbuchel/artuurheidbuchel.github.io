@@ -2,252 +2,341 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ecebe6">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; media-src 'self'; connect-src 'self' https://ws.audioscrobbler.com https://api.rss2json.com https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#ebe5dc">
+    <meta name="color-scheme" content="light">
     <title>Artuur Heidbüchel</title>
-    <meta name="description" content="Artuur Heidbüchel — third-year computer science student at UHasselt, interested in cybersecurity and privacy-focused open-source software.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Artuur Heidbüchel, third-year computer science student at UHasselt, mostly interested in security and privacy.">
+    <link rel="canonical" href="https://artuurheidbuchel.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://artuurheidbuchel.github.io/">
+    <meta property="og:title" content="Artuur Heidbüchel">
+    <meta property="og:description" content="Third-year computer science student at UHasselt, mostly interested in security and privacy.">
+    <meta property="og:image" content="https://artuurheidbuchel.github.io/images/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/literata-normal-wght-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="site.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
+    <a class="skip" href="#work">Skip to work</a>
 
-    <!-- TOP BAR -->
-    <header class="topbar">
+    <header class="bar">
         <a class="brand" href="#top">Artuur Heidbüchel</a>
-        <nav class="topnav mono" aria-label="Channels">
-            <a class="ul" href="https://github.com/ArtuurHeidbuchel">Github</a>
-            <a class="ul" href="https://app.thestorygraph.com/profile/artuur_heidbuchel">Storygraph</a>
-            <a class="ul" href="https://www.last.fm/user/Artuur_-">last.fm</a>
-            <a class="ul" href="https://letterboxd.com/Artuur_H/">Letterboxd</a>
-            <a class="ul" href="mailto:artuur.heidbuchel@protonmail.com">Email</a>
+        <nav class="bar-nav" aria-label="Sections">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#now">Off the clock</a>
+            <a href="#contact">Contact</a>
         </nav>
-        <span class="mono muted" title="Dutch and English">Speaks NL · EN</span>
     </header>
 
     <main id="top">
 
-        <!-- HERO: fits one screen on widescreen displays -->
-        <section class="hero">
-            <div class="heroTop">
-
-                <div class="tcol">
-                    <p class="role mono rise"><span class="role-dot"></span>Computer Science · UHasselt</p>
-                    <h1 class="name rise" style="animation-delay: .1s">
-                        <span>Artuur</span>
-                        <span>Heidbüchel</span>
-                    </h1>
-                    <div class="intro rise" style="animation-delay: .25s">
-                        <p class="statement">Third-year computer science student, most interested in cybersecurity, secure software and privacy-focused open source.</p>
-                        <p class="mono-s muted collage-note">↳ Around this: my own photographs, and what I'm reading, watching and listening to right now.</p>
+        <!-- ============ HERO ============ -->
+        <section class="hero" id="hero" aria-label="Introduction">
+            <div class="hero-in">
+                <div class="hero-text">
+                    <h1 class="name intro-in" style="--d:.08s"><span>Artuur</span> <span>Heidbüchel</span></h1>
+                    <p class="statement intro-in" style="--d:.18s">Third-year computer science student at UHasselt, mostly interested in security and privacy.</p>
+                    <div class="hero-cta intro-in" style="--d:.26s">
+                        <a class="btn btn-ink" href="#work">Selected work <span aria-hidden="true">↓</span></a>
+                        <a class="btn" href="https://github.com/ArtuurHeidbuchel" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                        <a class="btn" href="mailto:artuur.heidbuchel@protonmail.com">Email <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
-                <div class="region">
 
-                    <a class="frame fl tone-warm" href="https://www.last.fm/user/Artuur_-" target="_blank" rel="noopener noreferrer"
-                       aria-label="On repeat, on last.fm"
-                       style="--x:0; --y:1; --w:4.2; --h:4.2; --z:1; --dur:10s; --delay:0s">
-                        <img id="lastfm-img" class="media-img" src="" alt="Album art">
-                        <span class="chip">On repeat</span>
+                <!-- four staggered columns on an 11.5 × 8.6 grid (--x, --y, --w, --h in grid units, 0.3 gaps) -->
+                <div class="wall" id="wall">
+                    <a class="post live" href="https://www.last.fm/user/Artuur_-" target="_blank" rel="noopener noreferrer" aria-label="On repeat this week, on last.fm"
+                       style="--x:0; --y:1; --w:3.4; --h:3.4; --i:0">
+                        <img id="wall-album" alt="" hidden>
+                        <span class="tag">On repeat</span>
+                    </a>
+                    <a class="post live" href="https://letterboxd.com/Artuur_H/" target="_blank" rel="noopener noreferrer" aria-label="Last film watched, on Letterboxd"
+                       style="--x:3.7; --y:1.9; --w:2.4; --h:3.6; --i:1">
+                        <img id="wall-film" alt="" hidden>
+                        <span class="tag">Last watch</span>
+                    </a>
+                    <a class="post live" href="https://app.thestorygraph.com/profile/artuur_heidbuchel" target="_blank" rel="noopener noreferrer" aria-label="Currently reading, on Storygraph"
+                       style="--x:1.1; --y:4.7; --w:2.3; --h:3.45; --i:2">
+                        <img id="wall-book" alt="" hidden>
+                        <span class="tag">Reading</span>
                     </a>
 
-                    <a class="frame fl tone-cool" href="https://letterboxd.com/Artuur_H/" target="_blank" rel="noopener noreferrer"
-                       aria-label="Last watch, on Letterboxd"
-                       style="--x:3.4; --y:2.6; --w:2.6; --h:3.9; --z:2; --dur:12s; --delay:-3s">
-                        <img id="letterboxd-img" class="media-img" src="" alt="Movie poster">
-                        <span class="chip">Last watch</span>
-                    </a>
-
-                    <a class="frame fl tone-sand" href="https://app.thestorygraph.com/profile/artuur_heidbuchel" target="_blank" rel="noopener noreferrer"
-                       aria-label="Reading, on Storygraph"
-                       style="--x:0.8; --y:5.7; --w:2.2; --h:3.3; --z:3; --dur:11s; --delay:-6s">
-                        <img id="storygraph-img" class="media-img" src="" alt="Book cover">
-                        <span class="chip">Reading</span>
-                    </a>
-
-                    <figure class="frame fl photo tone-grey" style="--x:6.4; --y:0.8; --w:3.9; --h:2.6; --z:1; --dur:13s; --delay:-2s" data-photo="images/GameBoyBrussel.png">
-                        <img src="images/GameBoyBrussel.png" alt="" onerror="this.remove()">
-                    </figure>
-
-                    <figure class="frame fl photo tone-straw" style="--x:6.9; --y:4; --w:2.3; --h:3.45; --z:2; --dur:10.5s; --delay:-5s" data-photo="images/MaltaChurch.jpg">
-                        <img src="images/MaltaChurch.jpg" alt="" onerror="this.remove()">
-                    </figure>
-
-                    <figure class="frame fl photo tone-warm" style="--x:4; --y:7; --w:2.6; --h:1.95; --z:1; --dur:12.5s; --delay:-8s" data-photo="images/Sea.JPG">
-                        <img src="images/Sea.JPG" alt="" onerror="this.remove()">
-                    </figure>
-
-                    <figure class="frame fl photo tone-cool" style="--x:9.7; --y:3.9; --w:2.9; --h:4.35; --z:2; --dur:11.5s; --delay:-4s" data-photo="images/FloodFlower.JPG">
-                        <img src="images/FloodFlower.JPG" alt="" onerror="this.remove()">
-                    </figure>
-
-                    <figure class="frame fl photo tone-sand" style="--x:12.9; --y:1.2; --w:3.2; --h:2.1; --z:1; --dur:14s; --delay:-7s" data-photo="images/FranceCat.jpg">
-                        <img src="images/FranceCat.jpg" alt="" onerror="this.remove()">
-                    </figure>
+                    <button class="post photo" type="button" data-photo="poppy" style="--x:6.4; --y:.4; --w:2.4; --h:1.8; --i:3"></button>
+                    <button class="post photo" type="button" data-photo="maltachurch" style="--x:6.4; --y:2.5; --w:2.4; --h:3.6; --i:4"></button>
+                    <button class="post photo" type="button" data-photo="francecat" style="--x:9.1; --y:1.4; --w:2.4; --h:3.2; --i:5"></button>
+                    <button class="post photo" type="button" data-photo="sea" style="--x:3.7; --y:5.8; --w:2.4; --h:1.8; --i:6"></button>
+                    <button class="post photo" type="button" data-photo="seadog" style="--x:6.4; --y:6.4; --w:2.4; --h:1.8; --i:7"></button>
+                    <button class="post photo gb" type="button" data-photo="gameboy" style="--x:9.1; --y:4.9; --w:2.4; --h:2.1; --i:8"></button>
                 </div>
             </div>
-            <div class="caps wrap">
-                <a class="cap" href="https://app.thestorygraph.com/profile/artuur_heidbuchel" target="_blank" rel="noopener noreferrer">
-                    <span class="mono muted">01 / Reading</span>
-                    <span id="storygraph-title" class="cap-title t is-loading">Loading...</span>
+
+            <div class="now-row">
+                <a class="now-cell" href="https://app.thestorygraph.com/profile/artuur_heidbuchel" target="_blank" rel="noopener noreferrer">
+                    <span class="lbl">Reading</span>
+                    <span class="ttl loading" id="cap-book">Loading…</span>
                 </a>
-                <a class="cap" href="https://letterboxd.com/Artuur_H/" target="_blank" rel="noopener noreferrer">
-                    <span class="mono muted">02 / Last watch</span>
-                    <span id="letterboxd-title" class="cap-title t is-loading">Loading...</span>
+                <a class="now-cell" href="https://letterboxd.com/Artuur_H/" target="_blank" rel="noopener noreferrer">
+                    <span class="lbl">Last watch</span>
+                    <span class="ttl loading" id="cap-film">Loading…</span>
                 </a>
-                <a class="cap" href="https://www.last.fm/user/Artuur_-" target="_blank" rel="noopener noreferrer">
-                    <span class="mono muted">03 / On repeat</span>
-                    <span id="lastfm-artist" class="cap-title t is-loading">Loading...</span>
+                <a class="now-cell" href="https://www.last.fm/user/Artuur_-" target="_blank" rel="noopener noreferrer">
+                    <span class="lbl">On repeat</span>
+                    <span class="ttl loading" id="cap-album">Loading…</span>
                 </a>
             </div>
         </section>
 
-                <!-- PROJECTS -->
-        <section class="sec" id="projects">
+        <!-- ============ WORK ============ -->
+        <section class="sec" id="work" aria-labelledby="work-h">
             <div class="wrap">
-                <div class="sec-row">
-                    <div class="sec-label">
-                        <span class="idx mono muted">(01)</span>
-                        <h2>Projects</h2>
-                    </div>
-                    <div class="sec-body cards">
+                <header class="sh reveal">
+                    <h2 class="sh-title" id="work-h">Selected work</h2>
+                </header>
 
-                        <a class="card" href="https://github.com/ArtuurHeidbuchel/Computer-Graphics-Project-2026">
-                            <div class="card-media">
-                                <video class="shot" src="images/FirstPerson.mp4"
-                                    autoplay muted loop playsinline preload="metadata"
-                                    aria-label="Screen recording of the 2026 computer graphics project"
-                                    onerror="this.remove()"></video>
-                                <span class="chip">Project 01</span>
-                            </div>
-                            <div class="card-body">
-                                <p class="mono muted">C++ / OpenGL</p>
-                                <div class="card-title"><h3 class="t">2026 Computer Graphics project</h3><span class="ar">↗</span></div>
-                                <p class="desc">Team project for the 2026 Computer Graphics course: a model follows a Bézier curve through a 3D scene, rendered with our own lighting, post-processing, convolution filters and chroma keying.</p>
-                            </div>
+                <div class="projects">
+                    <article class="proj reveal">
+                        <a class="media" href="https://github.com/ArtuurHeidbuchel/Computer-Graphics-Project-2026" target="_blank" rel="noopener noreferrer" aria-label="Computer Graphics project source on GitHub">
+                            <video id="cg-video" src="images/FirstPerson.mp4" poster="images/web/firstperson-poster.webp"
+                                   muted loop playsinline preload="metadata" aria-label="Screen recording of the 2026 computer graphics project"></video>
                         </a>
-
-                        <a class="card" href="F1-prediction.html">
-                            <div class="card-media">
-                                <img class="shot" src="images/prediction.png" alt="Screenshot of the F1 prediction model" onerror="this.remove()">
-                                <span class="chip">Project 02</span>
-                            </div>
-                            <div class="card-body">
-                                <p class="mono muted">Python / XGBoost</p>
-                                <div class="card-title"><h3 class="t">F1 prediction model</h3><span class="ar">↗</span></div>
-                                <p class="desc">A model trained on past race results and qualifying times that predicts the next Grand Prix, then scores itself against every race of the season.</p>
-                            </div>
-                        </a>
-                        <div class="next">
-                            <span class="mono muted">Next</span>
-                            <p>A team project, in progress this academic year. Write-up coming when it ships.</p>
+                        <div class="proj-text">
+                            <p class="proj-meta"><span>Team project, 2026</span><span>C++, OpenGL</span></p>
+                            <h3 class="proj-title">Computer Graphics project</h3>
+                            <p class="proj-desc">Team project for the 2026 Computer Graphics course: a model follows a Bézier curve through a 3D scene, rendered with our own lighting, post-processing, convolution filters and chroma keying.</p>
+                            <p class="proj-links"><a class="ln" href="https://github.com/ArtuurHeidbuchel/Computer-Graphics-Project-2026" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a></p>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+                    </article>
 
-        <!-- ABOUT -->
-        <section class="sec" id="about">
-            <div class="wrap">
-                <div class="sec-row">
-                    <div class="sec-label">
-                        <span class="idx mono muted">(02)</span>
-                        <h2>About</h2>
-                    </div>
-                    <div class="sec-body about">
-                        <div class="about-text">
-                            <p class="lead">I'm in my third bachelor year of computer science at UHasselt. The part of the field that pulls at me most is security: how software fails, how it gets broken, and how to build it so it doesn't.</p>
-                            <p class="muted">I haven't done dedicated security work yet; it's the direction I want to grow in. Outside of that I watch a lot of films, listen to a lot of music, follow F1 and read when I get the chance.</p>
-                            <dl class="facts">
-                                <div><dt class="mono-s muted">Studying</dt><dd>Computer Science, 3rd bachelor · UHasselt</dd></div>
-                                <div><dt class="mono-s muted">Speaks</dt><dd>Dutch, English</dd></div>
-                                <div><dt class="mono-s muted">Writes</dt><dd>Haskell, Python, C++, Rust, Java, JavaScript</dd></div>
+                    <article class="proj reveal">
+                        <a class="media media-still" href="F1-prediction.html" aria-label="Open the live F1 prediction page">
+                            <img src="images/web/prediction-960.webp" srcset="images/web/prediction-960.webp 960w, images/web/prediction-lg.webp 1554w" sizes="(max-width: 900px) 92vw, 44vw"
+                                 alt="Screenshot of the F1 prediction model's accuracy page" width="1554" height="808" loading="lazy">
+                            <span class="f1-screen" id="f1-screen" hidden>
+                                <span class="f1-track" id="trackStage" hidden><canvas id="trackCanvas" role="img" aria-label="Animated dot-matrix preview of the next circuit"></canvas></span>
+                                <span class="f1-next">
+                                    <span class="f1-lbl">Next race</span>
+                                    <span class="f1-race" id="f1-race"></span>
+                                    <span class="f1-when" id="f1-when"></span>
+                                    <span class="f1-lbl f1-lbl-pick" id="f1-pick-lbl">Model's podium</span>
+                                    <span class="f1-podium" id="f1-podium"></span>
+                                </span>
+                            </span>
+                        </a>
+                        <div class="proj-text">
+                            <p class="proj-meta"><span>Personal project</span><span>Python, XGBoost, GitHub Actions</span></p>
+                            <h3 class="proj-title">F1 prediction model</h3>
+                            <p class="proj-desc">A model trained on past race results and qualifying times that predicts the next Grand Prix, then scores itself against every race of the season.</p>
+                            <dl class="f1-stats" id="f1-stats" hidden>
+                                <div><dt>Winner hit rate</dt><dd id="f1-win">—</dd></div>
+                                <div><dt>Podium, any order</dt><dd id="f1-pod">—</dd></div>
+                                <div><dt>Avg. position error</dt><dd id="f1-mae">—</dd></div>
+                                <div><dt>Races scored</dt><dd id="f1-races">—</dd></div>
                             </dl>
+                            <p class="f1-src" id="f1-src" hidden>Backtest numbers, read live from the model's repository<span id="f1-age"></span>.</p>
+                            <p class="proj-links">
+                                <a class="ln" href="F1-prediction.html">Live predictions <span aria-hidden="true">→</span></a>
+                                <a class="ln" href="https://github.com/ArtuurHeidbuchel/F1-Prediction-Model" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a>
+                            </p>
                         </div>
-                        <div class="favs">
-                            <span class="mono muted">Favourites</span>
-                            <div class="fav-grid">
-                                <figure class="fav">
-                                    <div class="frame tone-cool"><img src="images/InTheMoodForLove.jpg" alt="Still from In the Mood for Love" onerror="this.remove()"><span class="chip">Film</span></div>
-                                    <figcaption><strong>In the Mood for Love</strong><span class="mono-s muted">Wong Kar-wai, 2000</span></figcaption>
-                                </figure>
-                                <figure class="fav">
-                                    <div class="frame tone-warm"><img src="images/Sanmon_Gossip.jpg" alt="Album cover of Gossip" onerror="this.remove()"><span class="chip">Album</span></div>
-                                    <figcaption><strong>Sanmon Gossip</strong><span class="mono-s muted">Sheena Ringo</span></figcaption>
-                                </figure>
-                                <figure class="fav">
-                                    <div class="frame tone-straw"><img src="images/Merc_F1.jpg" alt="Mercedes Formula 1 car" onerror="this.remove()"><span class="chip">F1</span></div>
-                                    <figcaption><strong>Mercedes</strong><span class="mono-s muted">Formula 1</span></figcaption>
-                                </figure>
-                                <figure class="fav">
-                                    <div class="frame tone-sand"><img src="images/MobyDick.jpg" alt="Moby-Dick illustration" onerror="this.remove()"><span class="chip">Book</span></div>
-                                    <figcaption><strong>Moby-Dick</strong><span class="mono-s muted">Herman Melville, 1851</span></figcaption>
-                                </figure>
-                            </div>
-                        </div>
+                    </article>
+
+                    <div class="next reveal">
+                        <p class="next-lbl">In progress</p>
+                        <p class="next-txt">A team project for this academic year. It goes up here once it's finished.</p>
                     </div>
+                </div>
+
+                <div class="repos reveal" id="repos" hidden>
+                    <div class="repos-head">
+                        <h3>More on GitHub</h3>
+                        <a class="ln" href="https://github.com/ArtuurHeidbuchel?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <ol class="repo-list" id="repo-list"></ol>
                 </div>
             </div>
         </section>
 
-        <!-- SOFTWARE I SUPPORT -->
-        <section class="sec sec-tight" id="support">
+        <!-- ============ ABOUT ============ -->
+        <section class="sec" id="about" aria-labelledby="about-h">
             <div class="wrap">
-                <div class="sec-row">
-                    <div class="sec-label">
-                        <span class="idx mono muted">(03)</span>
-                        <h2>Things I support</h2>
+                <header class="sh reveal">
+                    <h2 class="sh-title" id="about-h">About</h2>
+                </header>
+
+                <div class="about reveal">
+                    <div class="about-text">
+                        <p class="lead">I'm in my third bachelor year of computer science at UHasselt. Security is what interests me most: why software breaks, and how to write it so it doesn't.</p>
+                        <p class="body">I haven't done dedicated security work yet, but that's where I want to go. Outside of uni it's mostly films and music. I also follow F1, and I read when I find the time.</p>
                     </div>
-                    <div class="sec-body">
-                        <p class="muted support-intro">Software and projects that are open, independent, or just quietly good at what they do.</p>
-                        <ul class="support">
-                            <li><a class="ul" href="https://www.mozilla.org/firefox" target="_blank" rel="noopener noreferrer">Firefox</a><span class="muted">An independent browser engine</span></li>
-                            <li><a class="ul" href="https://ublockorigin.com/" target="_blank" rel="noopener noreferrer">uBlock Origin</a><span class="muted">Open-source content blocker</span></li>
-                            <li><a class="ul" href="https://fedoraproject.org/" target="_blank" rel="noopener noreferrer">Fedora</a><span class="muted">Community Linux distribution</span></li>
-                            <li><a class="ul" href="https://archive.org/" target="_blank" rel="noopener noreferrer">Internet Archive</a><span class="muted">A library of the web and beyond</span></li>
-                            <li><a class="ul" href="https://www.videolan.org/" target="_blank" rel="noopener noreferrer">VLC</a><span class="muted">Plays anything, free and open</span></li>
-                            <li><a class="ul" href="https://www.reddit.com/r/AskHistorians/" target="_blank" rel="noopener noreferrer">AskHistorians</a><span class="muted">Strictly sourced history Q&amp;A</span></li>
-                            <li><a class="ul" href="https://www.qbittorrent.org/" target="_blank" rel="noopener noreferrer">qBittorrent</a><span class="muted">Ad-free open-source torrent client</span></li>
-                            <li><a class="ul" href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer">Anki</a><span class="muted">Spaced-repetition flashcards</span></li>
-                        </ul>
-                    </div>
+                    <dl class="facts">
+                        <div><dt>Studying</dt><dd>Computer Science, 3rd bachelor, UHasselt</dd></div>
+                        <div><dt>Speaks</dt><dd>Dutch, English</dd></div>
+                        <div><dt>Writes</dt><dd>Haskell, Python, C++, Rust, Java, JavaScript</dd></div>
+                        <div><dt>Elsewhere</dt><dd><a class="ln" href="https://github.com/ArtuurHeidbuchel" target="_blank" rel="noopener noreferrer">GitHub</a></dd></div>
+                    </dl>
                 </div>
             </div>
         </section>
 
-        <!-- CONTACT -->
-        <section class="sec sec-tight" id="contact">
+        <!-- ============ OFF THE CLOCK ============ -->
+        <section class="sec sec-sand" id="now" aria-labelledby="now-h">
             <div class="wrap">
-                <div class="sec-row">
-                    <div class="sec-label">
-                        <span class="idx mono muted">(04)</span>
-                        <h2>Contact</h2>
-                    </div>
-                    <div class="sec-body contact">
-                        <div class="contact-mail">
-                            <span class="mono muted">I prefer direct communication</span>
-                            <a class="mail" href="mailto:artuur.heidbuchel@protonmail.com">artuur.heidbuchel@protonmail.com ↗</a>
+                <header class="sh reveal">
+                    <h2 class="sh-title" id="now-h">Off the clock</h2>
+                    <p class="sh-note">Pulled from my last.fm, Letterboxd and Storygraph accounts.</p>
+                </header>
+
+                <div class="now">
+                    <div class="listen reveal">
+                        <p class="col-lbl">Listening</p>
+                        <div class="deck">
+                            <a class="sleeve" id="sleeve" href="https://www.last.fm/user/Artuur_-" target="_blank" rel="noopener noreferrer" aria-label="Last played track, on last.fm">
+                                <span class="vinyl" aria-hidden="true"><span class="vinyl-label"></span></span>
+                                <span class="cover"><img id="sleeve-img" alt="" hidden><span class="cover-txt" id="sleeve-txt" aria-hidden="true"></span></span>
+                            </a>
+                            <p class="playing" id="playing">
+                                <span class="playing-state"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="playing-state">Last played</span></span>
+                                <b class="playing-track loading" id="playing-track">Loading…</b>
+                                <span class="playing-artist" id="playing-artist"></span>
+                            </p>
                         </div>
+                        <p class="sub-lbl">Most played this week</p>
+                        <ol class="chart" id="chart">
+                            <li class="chart-empty">Loading…</li>
+                        </ol>
+                    </div>
+
+                    <div class="watch reveal">
+                        <p class="col-lbl">Watching</p>
+                        <ol class="diary" id="diary">
+                            <li class="diary-empty">Loading…</li>
+                        </ol>
+                        <a class="ln more" href="https://letterboxd.com/Artuur_H/" target="_blank" rel="noopener noreferrer">Full diary on Letterboxd <span aria-hidden="true">↗</span></a>
+                    </div>
+
+                    <div class="read reveal">
+                        <p class="col-lbl">Reading</p>
+                        <a class="book" href="https://app.thestorygraph.com/profile/artuur_heidbuchel" target="_blank" rel="noopener noreferrer">
+                            <span class="book-cover"><img id="book-img" alt="" hidden></span>
+                            <span class="book-title" id="book-title">Loading…</span>
+                            <span class="book-author" id="book-author"></span>
+                        </a>
+                        <a class="ln more" href="https://app.thestorygraph.com/profile/artuur_heidbuchel" target="_blank" rel="noopener noreferrer">Storygraph <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+
+                <div class="favs reveal">
+                    <p class="col-lbl">All-time favourites</p>
+                    <div class="fav-grid">
+                        <figure class="fav">
+                            <div class="fav-pic"><img src="images/web/inthemoodforlove-480.webp" srcset="images/web/inthemoodforlove-480.webp 480w, images/web/inthemoodforlove-960.webp 960w" sizes="(max-width: 700px) 92vw, 30vw" alt="Still from In the Mood for Love" loading="lazy" width="960" height="643"></div>
+                            <figcaption><span class="fav-kind">Film</span><strong>In the Mood for Love</strong><span>Wong Kar-wai, 2000</span></figcaption>
+                        </figure>
+                        <figure class="fav">
+                            <div class="fav-pic"><img src="images/web/sanmon_gossip-480.webp" srcset="images/web/sanmon_gossip-480.webp 480w, images/web/sanmon_gossip-960.webp 960w" sizes="(max-width: 700px) 92vw, 30vw" alt="Album cover of Sanmon Gossip" loading="lazy" width="960" height="960"></div>
+                            <figcaption><span class="fav-kind">Album</span><strong>Sanmon Gossip</strong><span>Sheena Ringo, 2009</span></figcaption>
+                        </figure>
+                        <figure class="fav">
+                            <div class="fav-pic"><img src="images/web/mobydick-480.webp" srcset="images/web/mobydick-480.webp 480w, images/web/mobydick-960.webp 960w" sizes="(max-width: 700px) 92vw, 30vw" alt="Moby-Dick illustration" loading="lazy" width="960" height="645"></div>
+                            <figcaption><span class="fav-kind">Book</span><strong>Moby-Dick</strong><span>Herman Melville, 1851</span></figcaption>
+                        </figure>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- ============ THINGS I SUPPORT ============ -->
+        <section class="sec" id="support" aria-labelledby="support-h">
+            <div class="wrap">
+                <header class="sh reveal">
+                    <h2 class="sh-title" id="support-h">Things I support</h2>
+                    <p class="sh-note">Software and sites I use and would recommend.</p>
+                </header>
+
+                <ul class="support reveal">
+                    <li><a href="https://www.mozilla.org/firefox" target="_blank" rel="noopener noreferrer">Firefox</a><span>Browser that isn't built on Chromium</span></li>
+                    <li><a href="https://ublockorigin.com/" target="_blank" rel="noopener noreferrer">uBlock Origin</a><span>Ad and tracker blocker</span></li>
+                    <li><a href="https://fedoraproject.org/" target="_blank" rel="noopener noreferrer">Fedora</a><span>Linux distribution</span></li>
+                    <li><a href="https://archive.org/" target="_blank" rel="noopener noreferrer">Internet Archive</a><span>Home of the Wayback Machine</span></li>
+                    <li><a href="https://www.videolan.org/" target="_blank" rel="noopener noreferrer">VLC</a><span>Media player that opens every file</span></li>
+                    <li><a href="https://www.reddit.com/r/AskHistorians/" target="_blank" rel="noopener noreferrer">AskHistorians</a><span>History questions with sourced answers</span></li>
+                    <li><a href="https://www.qbittorrent.org/" target="_blank" rel="noopener noreferrer">qBittorrent</a><span>Open-source torrent client</span></li>
+                    <li><a href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer">Anki</a><span>Flashcards with spaced repetition</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section class="sec contact" id="contact" aria-labelledby="contact-h">
+            <div class="wrap">
+                <header class="sh reveal">
+                    <h2 class="sh-title" id="contact-h">Contact</h2>
+                    <p class="sh-note">Email is the best way to reach me.</p>
+                </header>
+                <div class="contact-in reveal">
+                    <a class="mail" href="mailto:artuur.heidbuchel@protonmail.com">artuur.heidbuchel<wbr>@protonmail.com</a>
+                    <ul class="elsewhere">
+                        <li><a class="ln" href="https://github.com/ArtuurHeidbuchel" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                        <li><a class="ln" href="https://www.last.fm/user/Artuur_-" target="_blank" rel="noopener noreferrer">last.fm</a></li>
+                        <li><a class="ln" href="https://letterboxd.com/Artuur_H/" target="_blank" rel="noopener noreferrer">Letterboxd</a></li>
+                        <li><a class="ln" href="https://app.thestorygraph.com/profile/artuur_heidbuchel" target="_blank" rel="noopener noreferrer">Storygraph</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- faint cropped signature -->
-    <div class="signature" aria-hidden="true"><span>Artuur Heidbüchel</span></div>
+    <footer class="colophon">
+        <div class="wrap">
+            <dl class="colo">
+                <div><dt>Built with</dt><dd>Hand-written HTML, CSS and JavaScript, hosted on GitHub Pages. Set in Literata and Inter.</dd></div>
+                <div><dt>Privacy</dt><dd>The site sets no cookies and doesn't track visits. The live sections load public data from last.fm, Letterboxd (through rss2json), Storygraph and GitHub. To report a security issue, see <a class="ln" href=".well-known/security.txt">security.txt</a>.</dd></div>
+                <div><dt>Last updated</dt><dd id="updated"><a class="ln" href="https://github.com/ArtuurHeidbuchel/artuurheidbuchel.github.io" target="_blank" rel="noopener noreferrer">See the repository</a></dd></div>
+            </dl>
+        </div>
+        <div class="signature" aria-hidden="true"><span>Artuur Heidbüchel</span></div>
+    </footer>
 
-    <!-- film grain -->
-    <svg class="grain" aria-hidden="true" width="100%" height="100%">
-        <filter id="nz"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-        <rect width="100%" height="100%" filter="url(#nz)"/>
-    </svg>
+    <dialog class="lightbox" id="lightbox" aria-label="Photograph">
+        <figure class="lb-fig">
+            <img id="lb-img" alt="">
+            <figcaption><span id="lb-cap"></span><span id="lb-num" class="lb-num"></span></figcaption>
+        </figure>
+        <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous photograph">←</button>
+        <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next photograph">→</button>
+        <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close">Close</button>
+    </dialog>
 
-    <!-- fills the live frames/captions and rotates the collage photos -->
-    <script src="script.js"></script>
+    <!--
+        Photographs shown on the wall (and in the viewer when one is clicked).
+        Add one with:  python3 tools/photos.py images/NewPhoto.jpg "Alt text" "Place"
+        and paste the line it prints into this list. "wall": false keeps a photo out of the rotation.
+    -->
+    <script type="application/json" id="photos">
+    [
+        { "id": "poppy",       "w": 1920, "h": 1447, "alt": "Red poppies in a field" },
+        { "id": "francecat",   "w": 1920, "h": 1440, "alt": "A cat looking up at the camera", "place": "France" },
+        { "id": "sea",         "w": 1920, "h": 1440, "alt": "Two figures on the waterline at sunset" },
+        { "id": "maltachurch", "w": 1024, "h": 1536, "alt": "Looking up into a church dome", "place": "Malta" },
+        { "id": "dogsea",      "w": 1920, "h": 1440, "alt": "A dog running along the beach" },
+        { "id": "floodflower", "w": 1920, "h": 1440, "alt": "A single red poppy against dark leaves" },
+        { "id": "scarybird",   "w": 1920, "h": 1440, "alt": "A marabou stork with its wings spread" },
+        { "id": "diepenbeek",  "w": 1920, "h": 1447, "alt": "A stream between green banks", "place": "Diepenbeek" },
+        { "id": "seadog",      "w": 1920, "h": 1440, "alt": "A sea lion swimming past the rocks" },
+        { "id": "bench",       "w": 1324, "h": 992,  "alt": "A bench by a pond, sun on the water" },
+        { "id": "flower",      "w": 1920, "h": 1447, "alt": "A white flower beside a tree trunk" },
+        { "id": "bird",        "w": 1920, "h": 1440, "alt": "A dark bird half-hidden in the leaves" },
+        { "id": "alsoabird",   "w": 1920, "h": 1440, "alt": "A penguin in near-darkness" },
+        { "id": "gameboy",     "w": 128,  "h": 112,  "alt": "Brussels, on a Game Boy Camera", "place": "Brussels", "src": "images/GameBoyBrussel.png", "wall": false }
+    ]
+    </script>
 </body>
 </html>

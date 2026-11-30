@@ -8,7 +8,6 @@
  *
  * Usage:  TrackDisplay.show(nextRaceRow)   // row from next_race.csv (circuit_name, locality, ...)
  * Needs:  circuits.js next to the page, and the #trackStage / #trackCanvas markup (see the HTML).
- * Look:   <div id="trackStage" data-look="paper"> or "amber" (the yellow Ridge Racer look).
  * Track outlines: simplified from the open bacinger/f1-circuits dataset.
  */
 (function () {
@@ -16,7 +15,6 @@
 
   /* ---------- tweakables ---------- */
   var CFG = {
-    look: "paper",        // "paper" (matches the site) or "amber" (yellow, like the game)
     windowDots: 17,       // how many dots across the diamond is (odd numbers keep the car on a dot)
     spacing: 0.04,        // ground covered per dot, in world units (the track's longest side is 2.0)
     roadInner: 0.6,       // road is full height within this distance of the centre line (in dot spacings)
@@ -28,14 +26,10 @@
     overlay: true         // draw the track layout over the grid, with the car dot on it
   };
 
-  var LOOKS = {
-    paper: { bg: null, dark: null, hot: [255, 106, 19], spark: [255, 214, 120],
-             ring: "#fff6dc", ringEdge: "rgba(18,18,18,.75)",
-             line: "rgba(255,246,220,.78)", lineEdge: "rgba(18,18,18,.35)" },
-    amber: { bg: "#ffb800", dark: [66, 66, 66], hot: [255, 98, 0], spark: [255, 246, 196],
-             ring: "#fff8de", ringEdge: "rgba(90,60,0,.55)",
-             line: "rgba(255,248,222,.8)", lineEdge: "rgba(90,60,0,.3)" }
-  };
+  // colours: dots use the page's --ink; the road glows orange
+  var LOOK = { hot: [255, 106, 19], spark: [255, 214, 120],
+               ring: "#fff6dc", ringEdge: "rgba(18,18,18,.75)",
+               line: "rgba(255,246,220,.78)", lineEdge: "rgba(18,18,18,.35)" };
 
   var $ = function (id) { return document.getElementById(id); };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
@@ -52,16 +46,8 @@
   var rgb = function (a) { return "rgb(" + (a[0] | 0) + "," + (a[1] | 0) + "," + (a[2] | 0) + ")"; };
   var lerp3 = function (a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
 
-  var circuitsPromise = null;
   function loadCircuits() {
-    if (window.F1_CIRCUITS) return Promise.resolve(window.F1_CIRCUITS);   // circuits.js (works from file://)
-    if (!circuitsPromise) {
-      circuitsPromise = fetch("circuits.json").then(function (r) {
-        if (!r.ok) throw new Error("circuits.json not found");
-        return r.json();
-      });
-    }
-    return circuitsPromise;
+    return window.F1_CIRCUITS ? Promise.resolve(window.F1_CIRCUITS) : Promise.reject(new Error("circuits.js not loaded"));
   }
 
   function findCircuit(db, next) {
@@ -76,7 +62,7 @@
   }
 
   /* ---------- the renderer ---------- */
-  function Display(canvas, circuit, lookName) {
+  function Display(canvas, circuit) {
     var self = this;
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
@@ -86,12 +72,10 @@
     this.lastT = 0;
     this.raf = 0;
 
-    var look = LOOKS[lookName] || LOOKS[CFG.look];
-    this.look = look;
+    this.look = LOOK;
     var ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#121212";
-    this.dark = look.dark || cssToRgb(ink);
-    this.hot = look.hot; this.spark = look.spark;
-    canvas.parentElement.style.setProperty("--track-bg", look.bg || "transparent");
+    this.dark = cssToRgb(ink);
+    this.hot = LOOK.hot; this.spark = LOOK.spark;
 
     // outline in world units (longest side = 2, centred on 0), y down
     var p = circuit.pts, n = p.length / 2, i;
@@ -281,7 +265,7 @@
         canvas.setAttribute("aria-label", "Animated dot-matrix preview of " + (next.circuit_name || c.name));
         stage.title = "Click to replay";
         if (current) return;
-        requestAnimationFrame(function () { current = new Display(canvas, c, stage.getAttribute("data-look")); });
+        requestAnimationFrame(function () { current = new Display(canvas, c); });
       }).catch(function (e) { console.error("TrackDisplay:", e); });
     }
   };

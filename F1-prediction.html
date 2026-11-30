@@ -2,308 +2,112 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ecebe6">
-    <title>Race predictor — Artuur Heidbüchel</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="predictions.css">
-    <link rel="stylesheet" href="track.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#ebe5dc">
+    <meta name="color-scheme" content="light">
+    <title>F1 prediction model · Artuur Heidbüchel</title>
+    <meta name="description" content="Live predictions and backtest results from an XGBoost model that predicts Formula 1 race results.">
+    <link rel="canonical" href="https://artuurheidbuchel.github.io/F1-prediction.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://artuurheidbuchel.github.io/F1-prediction.html">
+    <meta property="og:title" content="F1 prediction model · Artuur Heidbüchel">
+    <meta property="og:description" content="Live predictions and backtest results from an XGBoost model that predicts Formula 1 race results.">
+    <meta property="og:image" content="https://artuurheidbuchel.github.io/images/og.jpg">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/literata-normal-wght-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="f1.css">
+    <script src="circuits.js" defer></script>
+    <script src="track-display.js" defer></script>
+    <script src="f1.js" defer></script>
 </head>
-<body>
 
-    <!-- TOP BAR -->
-    <header class="topbar">
+<body>
+    <a class="skip" href="#prediction">Skip to the prediction</a>
+
+    <header class="bar">
         <a class="brand" href="index.html">Artuur Heidbüchel</a>
-        <nav class="topnav mono" aria-label="Navigation">
-            <a class="ul" href="index.html">&larr; Home</a>
-            <a class="ul" href="https://github.com/ArtuurHeidbuchel/F1-Prediction-Model" target="_blank" rel="noopener noreferrer">Source on Github</a>
+        <nav class="bar-nav" aria-label="Sections">
+            <a href="index.html#work">Work</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#now">Off the clock</a>
+            <a href="index.html#contact">Contact</a>
         </nav>
-        <span class="mono muted">F1 // prediction model</span>
     </header>
 
     <main>
-
-        <!-- HEADER -->
-        <section class="f1-head">
-            <div class="wrap f1-head-in">
-                <div class="f1-head-text">
-                    <p class="role mono rise"><span class="role-dot"></span>F1 prediction model</p>
-                    <div class="f1-title-row rise" style="animation-delay:.1s">
-                        <h1 class="f1-title">Next race</h1>
-                        <div class="track-mini" id="trackStage" hidden>
-                            <canvas id="trackCanvas" role="img" aria-label="Animated dot-matrix preview of the next circuit"></canvas>
-                        </div>
-                    </div>
-                    <p class="f1-meta rise" style="animation-delay:.2s" id="raceMeta">Loading schedule&hellip;</p>
+        <!-- ============ NEXT RACE ============ -->
+        <section class="f1-hero" aria-labelledby="raceName">
+            <div class="f1-hero-in">
+                <div class="f1-hero-text">
+                    <p class="kicker intro-in" style="--d:.05s"><a class="crumb" href="index.html#work">F1 prediction model</a> · Next race</p>
+                    <h1 class="f1-title intro-in" id="raceName" style="--d:.12s">Next race</h1>
+                    <p class="f1-meta intro-in" id="raceMeta" style="--d:.2s">Loading the schedule…</p>
+                    <dl class="f1-count intro-in" id="countdown" style="--d:.28s" aria-live="polite" hidden></dl>
                 </div>
-                <div class="countdown rise" style="animation-delay:.3s" id="countdown" aria-live="polite"></div>
-            </div>
-        </section>
-
-        <!-- PREDICTION -->
-        <section class="sec" id="prediction">
-            <div class="wrap">
-                <div class="sec-row">
-                    <div class="sec-label">
-                        <span class="idx mono muted">(01)</span>
-                        <h2>Predicted result</h2>
-                        <p class="mono muted f1-sub"><span id="raceName">&hellip;</span></p>
-                    </div>
-                    <div class="sec-body">
-                        <div id="boardWrap">
-                            <p class="status-line" id="status">Loading prediction&hellip;</p>
-                        </div>
+                <div class="f1-track-panel intro-in" style="--d:.2s">
+                    <div class="f1-track" id="trackStage" hidden>
+                        <canvas id="trackCanvas" role="img" aria-label="Animated dot-matrix preview of the next circuit"></canvas>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ACCURACY -->
-        <section class="sec" id="accuracy">
+        <!-- ============ PREDICTION ============ -->
+        <section class="sec" id="prediction" aria-labelledby="prediction-h">
             <div class="wrap">
-                <div class="sec-row">
-                    <div class="sec-label">
-                        <span class="idx mono muted">(02)</span>
-                        <h2>Model accuracy</h2>
-                        <p class="mono muted f1-sub"><span id="accuracyMeta"></span></p>
-                    </div>
-                    <div class="sec-body">
-                        <div id="accuracyWrap">
-                            <p class="status-line">Loading backtest results&hellip;</p>
-                        </div>
-                    </div>
+                <header class="sh">
+                    <h2 class="sh-title" id="prediction-h">Predicted result</h2>
+                    <p class="sh-note" id="raceNote"></p>
+                </header>
+                <div id="boardWrap">
+                    <p class="status-line" id="status">Loading the prediction…</p>
                 </div>
             </div>
         </section>
 
-        <!-- METHOD -->
-        <section class="sec sec-tight" id="method">
+        <!-- ============ ACCURACY ============ -->
+        <section class="sec" id="accuracy" aria-labelledby="accuracy-h">
             <div class="wrap">
-                <div class="sec-row">
-                    <div class="sec-label">
-                        <span class="idx mono muted">(03)</span>
-                        <h2>What it looks at</h2>
-                    </div>
-                    <div class="sec-body method">
-                        <div class="weights" id="weightsDisplay"></div>
+                <header class="sh">
+                    <h2 class="sh-title" id="accuracy-h">Model accuracy</h2>
+                    <p class="sh-note" id="accuracyMeta"></p>
+                </header>
+                <div id="accuracyWrap">
+                    <p class="status-line">Loading the backtest results…</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ METHOD ============ -->
+        <section class="sec sec-sand" id="method" aria-labelledby="method-h">
+            <div class="wrap">
+                <header class="sh">
+                    <h2 class="sh-title" id="method-h">What it looks at</h2>
+                </header>
+                <div class="method">
+                    <div class="method-text">
                         <p class="lead">An XGBoost model trained on past race results and qualifying times.</p>
-                        <p class="muted method-text">
-                            Every race is predicted using only the races before it, and compared against two naive
+                        <p class="body">Every race is predicted using only the races before it, and compared against two naive
                             guesses: the starting grid and the championship order. It doesn't know about weather or
-                            reliability, and grid penalties given after qualifying aren't applied.
+                            reliability, and grid penalties given after qualifying aren't applied.</p>
+                        <p class="proj-links">
+                            <a class="ln" href="https://github.com/ArtuurHeidbuchel/F1-Prediction-Model" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="ln" href="index.html#work">Back to the home page</a>
                         </p>
-                        <div class="buttons">
-                            <a class="btn btn-solid" href="https://github.com/ArtuurHeidbuchel/F1-Prediction-Model" target="_blank" rel="noopener noreferrer">Source on Github ↗</a>
-                            <a class="btn btn-ghost" href="index.html">&larr; Back home</a>
-                        </div>
+                    </div>
+                    <div class="weights-col">
+                        <p class="col-lbl">Most important inputs</p>
+                        <ol class="weights" id="weightsDisplay"></ol>
                     </div>
                 </div>
             </div>
         </section>
-
     </main>
 
-    <!-- faint cropped signature -->
     <div class="signature" aria-hidden="true"><span>Artuur Heidbüchel</span></div>
-
-    <!-- film grain -->
-    <svg class="grain" aria-hidden="true" width="100%" height="100%">
-        <filter id="nz"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-        <rect width="100%" height="100%" filter="url(#nz)"/>
-    </svg>
-
-    <script src="circuits.js"></script>
-    <script src="track-display.js"></script>
-    <script>
-    (function(){
-      "use strict";
-      const BASE = "https://raw.githubusercontent.com/ArtuurHeidbuchel/F1-Prediction-Model/main/output/";
-      const $ = id => document.getElementById(id);
-      const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-      const pretty = id => String(id || "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-      const fmt = (v, suffix) => (v === undefined || v === null || v === "") ? "—" : v + (suffix || "");
-
-      const FEATURE_LABELS = {
-        grid_clean: "Starting grid", drv_form5: "Driver form (last 5)", drv_dnf10: "Driver DNF rate",
-        drv_circuit_avg: "History at this circuit", team_form5: "Team form (last 5)",
-        pts_before: "Championship points", standing_before: "Championship position",
-        qgap_pct: "Qualifying gap to pole", qgap_vs_team: "Quali gap vs teammate",
-        grid_vs_team: "Grid vs teammate", drv_qgap5: "Driver quali form",
-        drv_vs_team5: "Driver vs teammate", team_qgap5: "Team quali pace", team_pts5: "Team points (last 5)"
-      };
-
-      // ---- CSV loading  ----
-      function parseCSV(text){
-        const rows = []; let row = [], f = "", q = false;
-        for(let i = 0; i < text.length; i++){
-          const c = text[i];
-          if(q){
-            if(c === '"'){ if(text[i+1] === '"'){ f += '"'; i++; } else q = false; }
-            else f += c;
-          } else if(c === '"') q = true;
-          else if(c === ","){ row.push(f); f = ""; }
-          else if(c === "\n"){ row.push(f); rows.push(row); row = []; f = ""; }
-          else if(c !== "\r") f += c;
-        }
-        if(f || row.length){ row.push(f); rows.push(row); }
-        const clean = rows.filter(r => r.length > 1 || r[0] !== "");
-        if(!clean.length) return [];
-        const [head, ...body] = clean;
-        return body.map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
-      }
-      async function load(name){
-        const res = await fetch(BASE + name, { cache: "no-cache" });
-        if(!res.ok) throw new Error(name + " not found");
-        return parseCSV(await res.text());
-      }
-
-      function timeAgo(iso){
-        const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
-        if(!(days >= 0)) return "";
-        if(days === 0) return "updated today";
-        if(days === 1) return "updated yesterday";
-        return `updated ${days} days ago`;
-      }
-
-      // ---- Next race ----
-      function renderHero(next){
-        if(!next.race_name){
-          $("raceName").textContent = "—";
-          $("raceMeta").textContent = "No upcoming race right now.";
-          return;
-        }
-        $("raceName").textContent = next.race_name;
-        const dateStr = new Date(next.race_date + "T12:00:00Z")
-          .toLocaleDateString(undefined, { year:"numeric", month:"long", day:"numeric" });
-        $("raceMeta").textContent = `${next.race_name} · ${next.circuit_name}, ${next.locality}, ${next.country} · ${dateStr}`;
-
-        const target = new Date(next.race_date + "T" + (next.race_time_utc || "12:00:00Z"));
-        const el = $("countdown");
-        (function tick(){
-          const diff = target - new Date();
-          if(diff <= 0){ el.innerHTML = `<div class="unit unit-wide"><span class="num">Race weekend is here</span></div>`; return; }
-          const d = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000), m = Math.floor(diff % 3600000 / 60000);
-          el.innerHTML = `
-            <div class="unit"><span class="num">${d}</span><span class="label">days</span></div>
-            <div class="unit"><span class="num">${h}</span><span class="label">hours</span></div>
-            <div class="unit"><span class="num">${m}</span><span class="label">min</span></div>`;
-          setTimeout(tick, 60000);
-        })();
-      }
-
-      function renderBoard(preds){
-        const byModel = m => preds.filter(p => p.model === m).sort((a, b) => a.predicted_position - b.predicted_position);
-        const rows = byModel("xgboost");
-        if(!rows.length){ $("status").textContent = "No prediction rows found."; return; }
-        const scores = rows.map(r => +r.predicted_score);
-        const min = Math.min(...scores), range = Math.max(Math.max(...scores) - min, 0.0001);
-
-        const board = rows.map((r, i) => `
-          <div class="driver-row" style="animation-delay:${Math.min(i, 12) * 0.04}s">
-            <span class="pos">P${i + 1}</span>
-            <div class="info">
-              <div class="dname">${esc(r.driver_name)}</div>
-              <div class="team">${esc(pretty(r.constructor_id))}</div>
-            </div>
-            <span class="points">grid P${esc(r.grid)}</span>
-            <div class="meter"><div class="meter-fill" style="width:${100 - Math.round(((+r.predicted_score - min) / range) * 90)}%"></div></div>
-          </div>`).join("");
-
-        const pick = m => byModel(m)[0]?.driver_name;
-        const note = `<p class="baseline-note">Winner pick: ${esc(pick("xgboost"))} (model) &middot;
-          ${esc(pick("grid"))} (if grid order held) &middot; ${esc(pick("standings"))} (if championship order held)</p>`;
-        $("boardWrap").innerHTML = `<div class="board">${board}</div>` + note;
-      }
-
-      // ---- Accuracy ----
-      function renderImportance(imp){
-        $("weightsDisplay").innerHTML = imp.filter(r => r.model === "xgboost").slice(0, 6)
-          .map(r => `<span class="tech-tag">${esc(FEATURE_LABELS[r.feature] || pretty(r.feature))} <b>${Math.round(r.importance * 100)}%</b></span>`)
-          .join("");
-      }
-
-      function renderAccuracy(summary, vs, races){
-        const all = summary.filter(r => r.scope === "all");
-        const x = all.find(r => r.model === "xgboost");
-        if(!x){ $("accuracyWrap").innerHTML = `<p class="status-line">No completed races to score yet.</p>`; return; }
-        $("accuracyMeta").textContent = timeAgo(x.generated_at);
-
-        const seasons = [...new Set(races.map(r => +r.season))];
-        const range = seasons.length > 1 ? `${Math.min(...seasons)}–${Math.max(...seasons)}` : `${seasons[0] ?? ""}`;
-        const line = (label, r) => r ? `<p class="baseline-note">vs. ${label}: ${fmt(r.winner_hit_rate, "%")} winner hit rate,
-          ${fmt(r.podium_hit_rate, "%")} podium, ${fmt(r.mae_positions)} avg. position error.</p>` : "";
-        const verdict = (b, label) => {
-          const r = vs.find(v => v.model === "xgboost" && v.baseline === b && v.metric === "spearman");
-          if(!r) return "";
-          const d = +r.diff, lo = +r.ci_low, hi = +r.ci_high;
-          const w = lo > 0 ? "better than" : hi < 0 ? "worse than" : "not clearly different from";
-          return `<p class="baseline-note">Ranking the whole field: ${w} ${label} (${d >= 0 ? "+" : ""}${d.toFixed(3)} rank correlation, 95% CI ${lo.toFixed(3)} to ${hi.toFixed(3)}).</p>`;
-        };
-
-        const stats = `
-          <div class="stat-grid">
-            <div class="stat-card"><span class="num">${fmt(x.winner_hit_rate, "%")}</span><span class="label">winner hit rate</span></div>
-            <div class="stat-card"><span class="num">${fmt(x.podium_hit_rate, "%")}</span><span class="label">podium (any order)</span></div>
-            <div class="stat-card"><span class="num">${fmt(x.mae_positions)}</span><span class="label">avg. position error</span></div>
-            <div class="stat-card"><span class="num">${fmt(x.races)}</span><span class="label">races scored</span></div>
-          </div>
-          <div class="notes">
-            <p class="baseline-note">Backtest ${range}: each race predicted using only earlier races.</p>
-            ${line("guessing the starting grid order", all.find(r => r.model === "grid"))}
-            ${line("guessing the pre-race championship order", all.find(r => r.model === "standings"))}
-            ${verdict("grid", "the starting grid")}
-            ${verdict("standings", "the championship order")}
-          </div>`;
-
-        const cur = Math.max(...seasons);
-        const rows = races.filter(r => r.model === "xgboost" && +r.season === cur)
-          .sort((a, b) => b.round - a.round)
-          .map(r => `
-            <div class="race-history-row">
-              <span class="hit-dot ${r.winner_hit === "1" ? "yes" : "no"}" title="${r.winner_hit === "1" ? "Predicted winner correctly" : "Missed the winner"}"></span>
-              <span class="rname">${esc(r.race_name)}</span>
-              <span class="matchup">picked ${esc(r.predicted_winner.split(" ").pop())} &middot; won by ${esc(r.actual_winner.split(" ").pop())}</span>
-            </div>`).join("");
-        const history = rows ? `<p class="mono muted hist-label">${cur} season, race by race</p><div class="race-history">${rows}</div>` : "";
-        $("accuracyWrap").innerHTML = stats + history;
-      }
-
-      async function main(){
-        try{
-          const next = (await load("next_race.csv"))[0];
-          if(!next) throw new Error("next_race.csv is empty");
-          renderHero(next);
-          if(window.TrackDisplay) TrackDisplay.show(next);
-          if(next.status === "predicted") renderBoard(await load("predictions.csv"));
-          else $("status").textContent = next.status === "awaiting_qualifying"
-            ? "Waiting for qualifying — the prediction appears once the grid is set."
-            : "No upcoming race right now.";
-        }catch(err){
-          console.error(err);
-          $("raceMeta").textContent = "Couldn't load race data right now.";
-          $("status").textContent = "Couldn't load the prediction (" + err.message + "). Try refreshing in a bit.";
-          $("status").className = "status-line err";
-        }
-      }
-
-      async function loadAccuracy(){
-        try{
-          const [summary, vs, races, imp] = await Promise.all(
-            ["backtest_summary.csv", "backtest_vs_baselines.csv", "backtest_races.csv", "feature_importance.csv"].map(load));
-          renderImportance(imp);
-          renderAccuracy(summary, vs, races);
-        }catch(e){
-          console.error(e);
-          $("accuracyWrap").innerHTML = `<p class="status-line">Backtest data isn't published yet &mdash; run the "Update predictions" workflow in the model repo.</p>`;
-        }
-      }
-
-      main();
-      loadAccuracy();
-    })();
-    </script>
 </body>
 </html>
