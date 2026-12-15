@@ -3,8 +3,8 @@
  *
  *   1. reveal-on-scroll
  *   2. the hero wall: photographs (from the #photos list), live posters, photo rotation
- *   3. live data: last.fm, Letterboxd (via rss2json), Storygraph (JSON built by a
- *      GitHub Action), GitHub repositories, F1 model backtest and next race
+ *   3. live data: ListenBrainz, Letterboxd (via rss2json), Storygraph (JSON built by a
+ *      GitHub Action), GitHub (last push), F1 model backtest and next race
  *   4. project video play/pause, photo viewer
  *
  * Everything coming from a third party is written with textContent / attributes,
@@ -199,88 +199,129 @@
        3. live data
        ===================================================================== */
 
-    // --- last.fm
-    var LASTFM_USER = 'Artuur_-';
-    var LASTFM_KEY = 'a9b87172fb563505996c4ba2dcbcbe73';
-    var LASTFM = 'https://ws.audioscrobbler.com/2.0/?format=json&api_key=' + LASTFM_KEY + '&user=' + encodeURIComponent(LASTFM_USER);
-    var LASTFM_BLANK = '2a96cbd8b46e442fc41c2b86b821562f'; // last.fm's grey star placeholder
+    // --- ListenBrainz (public API, no key). Everything is counted from the raw listens of
+    // the past seven days, because their own weekly statistics are only recalculated now and then
+    var LB_USER = 'ArtuurHeidbuchel';
+    var LB_LISTENS = 'https://api.listenbrainz.org/1/user/' + encodeURIComponent(LB_USER) + '/listens';
+    var WEEK = 7 * 86400;
 
-    function lfmImage(images) {
-        if (!images || !images.length) return '';
-        var pick = images.filter(function (i) { return i.size === 'extralarge'; })[0] || images[images.length - 1];
-        var url = pick && pick['#text'];
-        return url && url.indexOf(LASTFM_BLANK) === -1 ? url : '';
+    // the data is ListenBrainz's, but the links go to last.fm
+    function lastfmAlbum(artist, album) {
+        var part = function (s) { return encodeURIComponent(s).replace(/%20/g, '+'); };
+        return 'https://www.last.fm/music/' + part(artist) + '/' + part(album);
     }
 
-    // the record on the deck is whatever was played last (or is playing now), so the
-    // caption under it always matches the sleeve; the weekly chart sits apart below
-    var topAlbum = getJSON(LASTFM + '&method=user.gettopalbums&period=7day&limit=6')
-        .then(function (data) {
-            var albums = (data.topalbums && data.topalbums.album) || [];
-            if (!albums.length) throw new Error('no albums this week');
-            var top = albums[0];
-            var label = top.name + ', ' + top.artist.name;
-            setText('cap-album', top.name + ' · ' + top.artist.name);
-            var img = lfmImage(top.image);
-            if (img) paintLive('wall-album', bigArt(img), 'Album art: ' + label, img);
-            else liveFailed('wall-album', 'last.fm');
+    // sizes the Cover Art Archive offers: 250, 500, 1200
+    function coverArt(art, size) {
+        return art ? 'https://coverartarchive.org/release/' + art.release + '/' + art.id + '-' + size + '.jpg' : '';
+    }
 
-            var chart = $('#chart');
-            chart.textContent = '';
-            albums.slice(0, 5).forEach(function (a) {
-                var plays = +a.playcount, art = lfmImage(a.image);
-                chart.appendChild(h('li', null,
-                    h('a', { href: a.url, target: '_blank', rel: 'noopener noreferrer' },
-                        h('span', { class: 'th' }, art ? h('img', { src: art, alt: '', loading: 'lazy', width: 44, height: 44 }) : null),
-                        h('span', { class: 'al' }, h('b', { text: a.name }), h('span', { text: a.artist.name })),
-                        h('span', { class: 'pc', text: plays + (plays === 1 ? ' play' : ' plays') }))));
-            });
-            return { name: top.name, artist: top.artist.name, img: img };
-        })
-        .catch(function (err) {
-            console.warn('last.fm:', err.message);
+    function parseListen(l) {
+        var t = l.track_metadata || {}, m = t.mbid_mapping || {};
+        var first = m.artists && m.artists[0] && m.artists[0].artist_credit_name;
+        return {
+            at: l.listened_at,
+            track: t.track_name || '',
+            artist: t.artist_name || '',
+            album: t.release_name || '',
+            albumArtist: (t.additional_info && t.additional_info.release_artist_name) || first || t.artist_name || '',
+            art: m.caa_id && m.caa_release_mbid ? { id: m.caa_id, release: m.caa_release_mbid } : null
+        };
+    }
+
+    function getListens(query) {
+        return getJSON(LB_LISTENS + query).then(function (data) {
+            return ((data.payload && data.payload.listens) || []).map(parseListen)
+                .sort(function (a, b) { return b.at - a.at; });
+        });
+    }
+
+    // most played first; on a tie, whichever was played most recently
+    function rank(listens, keyOf) {
+        var groups = new Map();
+        listens.forEach(function (l) {
+            var key = keyOf(l).toLowerCase(), g = groups.get(key);
+            if (!g) groups.set(key, g = { top: l, plays: 0, art: null });
+            g.plays++;
+            g.art = g.art || l.art;
+        });
+        return Array.from(groups.values()).sort(function (a, b) { return b.plays - a.plays || b.top.at - a.top.at; });
+    }
+
+    function playCount(n) { return n + (n === 1 ? ' play' : ' plays'); }
+
+    function chartMessage(text) {
+        var chart = $('#chart');
+        chart.textContent = '';
+        chart.appendChild(h('li', { class: 'chart-empty', text: text }));
+    }
+
+    function showAlbums(listens) {
+        var albums = rank(listens.filter(function (l) { return l.album; }), function (l) { return l.album + '\n' + l.albumArtist; });
+        if (!albums.length) {
             setText('cap-album', 'See on last.fm ↗');
             liveFailed('wall-album', 'last.fm');
-            var chart = $('#chart');
-            chart.textContent = '';
-            chart.appendChild(h('li', { class: 'chart-empty', text: 'Nothing to show from last.fm right now.' }));
-            return null;
+            chartMessage('No albums played this week.');
+            return;
+        }
+        var top = albums[0];
+        setText('cap-album', top.top.album + ' · ' + top.top.albumArtist);
+        if (top.art) paintLive('wall-album', coverArt(top.art, 500), 'Album art: ' + top.top.album + ', ' + top.top.albumArtist);
+        else liveFailed('wall-album', 'last.fm');
+
+        var chart = $('#chart');
+        chart.textContent = '';
+        albums.slice(0, 5).forEach(function (a) {
+            var thumb = a.art ? h('img', { src: coverArt(a.art, 250), alt: '', loading: 'lazy', width: 44, height: 44 }) : null;
+            if (thumb) thumb.addEventListener('error', function () { thumb.hidden = true; });
+            chart.appendChild(h('li', null,
+                h('a', { href: lastfmAlbum(a.top.albumArtist, a.top.album), target: '_blank', rel: 'noopener noreferrer' },
+                    h('span', { class: 'th' }, thumb),
+                    h('span', { class: 'al' }, h('b', { text: a.top.album }), h('span', { text: a.top.albumArtist })),
+                    h('span', { class: 'pc', text: playCount(a.plays) }))));
         });
+    }
 
-    // last.fm hands out 300px art; the 770px version is sharper on big frames
-    function bigArt(url) { return url.replace(/\/i\/u\/300x300\//, '/i/u/770x0/'); }
-
-    function deck(state, title, artist, img, spinning) {
-        var sleeve = $('#sleeve'), pic = $('#sleeve-img');
+    function deck(state, title, artist, art) {
+        var pic = $('#sleeve-img');
         setText('playing-state', state);
         setText('playing-track', title);
         setText('playing-artist', artist);
         $('#sleeve-txt').textContent = title;
-        if (img) {
-            pic.addEventListener('error', function () { if (pic.src !== img) pic.src = img; else pic.hidden = true; }, { once: true });
-            pic.src = bigArt(img); pic.alt = 'Artwork: ' + title + ', ' + artist; pic.hidden = false;
+        if (art) {
+            pic.addEventListener('error', function () { pic.hidden = true; }, { once: true });
+            pic.src = coverArt(art, 500); pic.alt = 'Artwork: ' + title + ', ' + artist; pic.hidden = false;
         }
-        sleeve.classList.toggle('playing-now', !!spinning);
-        $('#playing').classList.toggle('idle', !spinning);
-        sleeve.setAttribute('aria-label', state + ': ' + title + ' by ' + artist + ', on last.fm');
+        $('#sleeve').setAttribute('aria-label', state + ': ' + title + ' by ' + artist + ', on last.fm');
     }
 
-    getJSON(LASTFM + '&method=user.getrecenttracks&limit=1')
-        .then(function (data) {
-            var t = data.recenttracks && data.recenttracks.track && data.recenttracks.track[0];
-            if (!t) throw new Error('no recent tracks');
-            var now = t['@attr'] && t['@attr'].nowplaying === 'true';
-            var artist = (t.artist && (t.artist['#text'] || t.artist.name)) || '';
-            var when = !now && t.date && t.date.uts ? relTime(new Date(t.date.uts * 1000)) : '';
-            deck(now ? 'Listening now' : 'Last played' + (when ? ', ' + when : ''), t.name, artist, lfmImage(t.image), now);
+    function deckEmpty() {
+        setText('playing-state', 'Listening');
+        setText('playing-track', 'See on last.fm');
+    }
+
+    function lastPlayed(l) {
+        deck('Last played, ' + relTime(new Date(l.at * 1000)), l.track, l.artist, l.art);
+    }
+
+    // the record on the deck is the song of the week; if nothing was played twice
+    // (or at all) this week, it is whatever was played last
+    getListens('?count=1000&min_ts=' + (Math.floor(Date.now() / 1000) - WEEK))
+        .then(function (week) {
+            showAlbums(week);
+            var song = rank(week, function (l) { return l.track + '\n' + l.artist; })[0];
+            if (song && song.plays > 1) return deck('Song of the week, ' + playCount(song.plays), song.top.track, song.top.artist, song.art);
+            if (song) return lastPlayed(week[0]);
+            return getListens('?count=1').then(function (l) { if (l.length) lastPlayed(l[0]); else deckEmpty(); });
         })
         .catch(function (err) {
-            console.warn('last.fm recent:', err.message);
-            // fall back to the week's top album, labelled as such
-            topAlbum.then(function (top) {
-                if (top) deck('Most played this week', top.name, top.artist, top.img, false);
-                else { deck('Listening', 'See on last.fm', '', '', false); $('#sleeve-txt').textContent = ''; }
-            });
+            console.warn('ListenBrainz:', err.message);
+            if ($('#cap-album').classList.contains('loading')) {
+                setText('cap-album', 'See on last.fm ↗');
+                liveFailed('wall-album', 'last.fm');
+                chartMessage('Nothing to show from ListenBrainz right now.');
+            }
+            deckEmpty();
         });
 
     function relTime(d) {
@@ -368,34 +409,14 @@
             liveFailed('wall-book', 'Storygraph');
         });
 
-    // --- GitHub: other repositories + when this site was last pushed
-    var GH_USER = 'ArtuurHeidbuchel';
-    var FEATURED = ['computer-graphics-project-2026', 'f1-prediction-model', (GH_USER + '.github.io').toLowerCase()];
-    getJSON('https://api.github.com/users/' + GH_USER + '/repos?sort=pushed&per_page=40&type=owner')
-        .then(function (repos) {
-            if (!Array.isArray(repos)) return;
-            var site = repos.filter(function (r) { return r.name.toLowerCase() === FEATURED[2]; })[0];
-            if (site && site.pushed_at) {
-                var d = new Date(site.pushed_at);
-                var upd = $('#updated');
-                upd.textContent = '';
-                upd.append(d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '. ',
-                    h('a', { class: 'ln', href: site.html_url, target: '_blank', rel: 'noopener noreferrer', text: 'Source' }));
-            }
-            var rest = repos.filter(function (r) {
-                return !r.fork && !r.archived && FEATURED.indexOf(r.name.toLowerCase()) === -1;
-            }).slice(0, 5);
-            if (!rest.length) return;
-            var list = $('#repo-list');
-            rest.forEach(function (r) {
-                list.appendChild(h('li', null,
-                    h('a', { href: r.html_url, target: '_blank', rel: 'noopener noreferrer' },
-                        h('span', { class: 'repo-name', text: r.name }),
-                        h('span', { class: 'repo-desc', text: r.description || 'No description' }),
-                        h('span', { class: 'repo-lang', text: r.language || 'Other' }),
-                        h('span', { class: 'repo-date', text: new Date(r.pushed_at).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) }))));
-            });
-            $('#repos').hidden = false;
+    // --- GitHub: when this site was last pushed
+    getJSON('https://api.github.com/repos/ArtuurHeidbuchel/artuurheidbuchel.github.io')
+        .then(function (site) {
+            if (!site.pushed_at) return;
+            var upd = $('#updated');
+            upd.textContent = '';
+            upd.append(new Date(site.pushed_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '. ',
+                h('a', { class: 'ln', href: site.html_url, target: '_blank', rel: 'noopener noreferrer', text: 'Source' }));
         })
         .catch(function (err) { console.warn('GitHub:', err.message); });
 
@@ -449,12 +470,40 @@
         var screen = $('#f1-screen');
         if (!screen || !('IntersectionObserver' in window)) return;
         var BASE = 'https://raw.githubusercontent.com/ArtuurHeidbuchel/F1-Prediction-Model/main/output/';
+
+        function showScreen(race) {
+            screen.hidden = false;
+            screen.closest('.media').classList.add('has-screen');
+            // the circuit renderer is the F1 page's; only load it when it's needed
+            return (window.F1_CIRCUITS ? Promise.resolve() : loadScript('circuits.js'))
+                .then(function () { return window.TrackDisplay ? null : loadScript('track-display.js'); })
+                .then(function () { if (window.TrackDisplay) TrackDisplay.show(race); });
+        }
+
+        // no upcoming race: show the last one that was run, with its real podium
+        function offSeason() {
+            return getText(BASE + 'backtest_races.csv').then(function (csv) {
+                var last = parseCSV(csv).filter(function (r) { return r.model === 'xgboost' && r.actual_podium; })
+                    .sort(function (a, b) { return b.season - a.season || b.round - a.round; })[0];
+                if (!last) return;   // nothing to show: keep the screenshot
+                $('#f1-race-lbl').textContent = 'Last race';
+                $('#f1-race').textContent = last.race_name;
+                $('#f1-when').textContent = last.season + ' season, round ' + last.round;
+                $('#f1-pick-lbl').textContent = 'Podium';
+                last.actual_podium.split('|').forEach(function (name, i) {
+                    $('#f1-podium').appendChild(h('span', { class: 'f1-p' }, h('b', { text: 'P' + (i + 1) }), ' ' + name));
+                });
+                // this file has no circuit column, but the race name identifies the usual finale (Abu Dhabi)
+                return showScreen({ circuit_name: last.race_name });
+            });
+        }
+
         var io = new IntersectionObserver(function (entries) {
             if (!entries[0].isIntersecting) return;
             io.disconnect();
             getText(BASE + 'next_race.csv').then(function (csv) {
                 var next = parseCSV(csv)[0];
-                if (!next || !next.race_name) return;   // off-season: keep the screenshot
+                if (!next || !next.race_name) return offSeason();
                 $('#f1-race').textContent = next.race_name;
                 var date = new Date(next.race_date + 'T' + (next.race_time_utc || '12:00:00Z'));
                 var place = [next.circuit_name, next.country].filter(Boolean).join(', ');
@@ -476,12 +525,7 @@
                         podium.appendChild(h('span', { class: 'f1-p', text: next.status === 'awaiting_qualifying' ? 'Waiting for qualifying to set the grid.' : 'No prediction yet.' }));
                     });
                 return podiumDone.then(function () {
-                    screen.hidden = false;
-                    screen.closest('.media').classList.add('has-screen');
-                    // the circuit renderer is the F1 page's; only load it when it's needed
-                    return (window.F1_CIRCUITS ? Promise.resolve() : loadScript('circuits.js'))
-                        .then(function () { return window.TrackDisplay ? null : loadScript('track-display.js'); })
-                        .then(function () { if (window.TrackDisplay) TrackDisplay.show(next); });
+                    return showScreen(next);
                 });
             }).catch(function (err) { console.warn('F1 next race:', err.message); });
         }, { rootMargin: '300px 0px' });

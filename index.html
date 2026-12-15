@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; media-src 'self'; connect-src 'self' https://ws.audioscrobbler.com https://api.rss2json.com https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.listenbrainz.org https://api.rss2json.com https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <meta name="theme-color" content="#ebe5dc">
     <meta name="color-scheme" content="light">
@@ -122,7 +122,7 @@
                             <span class="f1-screen" id="f1-screen" hidden>
                                 <span class="f1-track" id="trackStage" hidden><canvas id="trackCanvas" role="img" aria-label="Animated dot-matrix preview of the next circuit"></canvas></span>
                                 <span class="f1-next">
-                                    <span class="f1-lbl">Next race</span>
+                                    <span class="f1-lbl" id="f1-race-lbl">Next race</span>
                                     <span class="f1-race" id="f1-race"></span>
                                     <span class="f1-when" id="f1-when"></span>
                                     <span class="f1-lbl f1-lbl-pick" id="f1-pick-lbl">Model's podium</span>
@@ -152,14 +152,6 @@
                         <p class="next-lbl">In progress</p>
                         <p class="next-txt">A team project for this academic year. It goes up here once it's finished.</p>
                     </div>
-                </div>
-
-                <div class="repos reveal" id="repos" hidden>
-                    <div class="repos-head">
-                        <h3>More on GitHub</h3>
-                        <a class="ln" href="https://github.com/ArtuurHeidbuchel?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <span aria-hidden="true">↗</span></a>
-                    </div>
-                    <ol class="repo-list" id="repo-list"></ol>
                 </div>
             </div>
         </section>
@@ -191,19 +183,19 @@
             <div class="wrap">
                 <header class="sh reveal">
                     <h2 class="sh-title" id="now-h">Off the clock</h2>
-                    <p class="sh-note">Pulled from my last.fm, Letterboxd and Storygraph accounts.</p>
+                    <p class="sh-note">Pulled from my ListenBrainz, Letterboxd and Storygraph accounts.</p>
                 </header>
 
                 <div class="now">
                     <div class="listen reveal">
                         <p class="col-lbl">Listening</p>
                         <div class="deck">
-                            <a class="sleeve" id="sleeve" href="https://www.last.fm/user/Artuur_-" target="_blank" rel="noopener noreferrer" aria-label="Last played track, on last.fm">
+                            <a class="sleeve" id="sleeve" href="https://www.last.fm/user/Artuur_-" target="_blank" rel="noopener noreferrer" aria-label="Song of the week, on last.fm">
                                 <span class="vinyl" aria-hidden="true"><span class="vinyl-label"></span></span>
                                 <span class="cover"><img id="sleeve-img" alt="" hidden><span class="cover-txt" id="sleeve-txt" aria-hidden="true"></span></span>
                             </a>
-                            <p class="playing" id="playing">
-                                <span class="playing-state"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="playing-state">Last played</span></span>
+                            <p class="playing">
+                                <span class="playing-state"><span id="playing-state">Song of the week</span></span>
                                 <b class="playing-track loading" id="playing-track">Loading…</b>
                                 <span class="playing-artist" id="playing-artist"></span>
                             </p>
@@ -298,7 +290,7 @@
         <div class="wrap">
             <dl class="colo">
                 <div><dt>Built with</dt><dd>Hand-written HTML, CSS and JavaScript, hosted on GitHub Pages. Set in Literata and Inter.</dd></div>
-                <div><dt>Privacy</dt><dd>The site sets no cookies and doesn't track visits. The live sections load public data from last.fm, Letterboxd (through rss2json), Storygraph and GitHub. To report a security issue, see <a class="ln" href=".well-known/security.txt">security.txt</a>.</dd></div>
+                <div><dt>Privacy</dt><dd>The site sets no cookies and doesn't track visits. The live sections load public data from ListenBrainz (album art from the Cover Art Archive), Letterboxd (through rss2json), Storygraph and GitHub. To report a security issue, see <a class="ln" href=".well-known/security.txt">security.txt</a>.</dd></div>
                 <div><dt>Last updated</dt><dd id="updated"><a class="ln" href="https://github.com/ArtuurHeidbuchel/artuurheidbuchel.github.io" target="_blank" rel="noopener noreferrer">See the repository</a></dd></div>
             </dl>
         </div>
