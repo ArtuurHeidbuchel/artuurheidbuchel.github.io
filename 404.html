@@ -5,29 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
-    <meta name="theme-color" content="#ebe5dc">
-    <title>Not found · Artuur Heidbüchel</title>
+    <meta name="theme-color" content="#2b4731">
+    <title>Not found, Artuur Heidbüchel</title>
     <meta name="robots" content="noindex">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/shippori-mincho-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/site.css">
 </head>
-<body>
+<body class="lost">
     <header class="bar">
-        <a class="brand" href="/">Artuur Heidbüchel</a>
-        <nav class="bar-nav" aria-label="Sections">
-            <a href="/#work">Work</a>
-            <a href="/#about">About</a>
-            <a href="/#now">Off the clock</a>
-            <a href="/#contact">Contact</a>
-        </nav>
+        <div class="grid">
+            <a class="brand" href="/">Artuur Heidbüchel</a>
+            <nav class="bar-nav" aria-label="Sections">
+                <a href="/#work">Work</a>
+                <a href="/#about">About</a>
+                <a href="/#now">Off the clock</a>
+                <a href="/#contact">Contact</a>
+            </nav>
+        </div>
     </header>
-    <main class="lost">
-        <div class="lost-in">
-            <p class="kicker">404</p>
-            <h1>Nothing here</h1>
-            <p>The page may have moved, or the link was mistyped.</p>
-            <a class="btn btn-ink" href="/">Back to the start <span aria-hidden="true">→</span></a>
+    <main class="hero">
+        <div class="hero-text">
+            <h1 class="name">Nothing <br>here</h1>
+            <p class="statement">The page may have moved, or the link was mistyped.</p>
+            <p class="actions"><a class="btn" href="/">Back to the home page</a></p>
+        </div>
+        <div class="room">
+            <div class="stage">
+                <picture>
+                    <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/images/room/tall-dusk.avif">
+                    <source media="(max-aspect-ratio: 1/1)" srcset="/images/room/tall-dusk.webp">
+                    <source type="image/avif" srcset="/images/room/wide-dusk.avif">
+                    <img class="shot" src="/images/room/wide-dusk.webp" alt="">
+                </picture>
+                <div class="screen"></div>
+                <div class="screen"></div>
+                <img class="framed" src="/images/web/sanmon_gossip-480.webp" alt="">
+                <img class="framed" src="/images/web/inthemoodforlove-480.webp" alt="">
+                <img class="framed" src="/images/web/mobydick-480.webp" alt="">
+            </div>
         </div>
     </main>
 </body>

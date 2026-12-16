@@ -8,7 +8,7 @@
   const BASE = "https://raw.githubusercontent.com/ArtuurHeidbuchel/F1-Prediction-Model/main/output/";
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const pretty = id => String(id || "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+  const pretty = id => String(id || "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()).replace("Mclaren", "McLaren");
   const fmt = (v, suffix) => (v === undefined || v === null || v === "") ? "—" : v + (suffix || "");
   const surname = name => String(name || "").split(" ").pop();
 
@@ -58,7 +58,7 @@
   function renderHero(next) {
     if (!next.race_name) {
       $("raceName").textContent = "No race coming up";
-      $("raceMeta").textContent = "The next prediction appears once the new season's schedule is out.";
+      $("raceMeta").textContent = "The next prediction appears once the new season’s schedule is out.";
       $("raceNote").textContent = "";
       return;
     }
@@ -66,7 +66,7 @@
     $("raceNote").textContent = next.race_name;
     const dateStr = new Date(next.race_date + "T12:00:00Z")
       .toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" });
-    $("raceMeta").textContent = [next.circuit_name, [next.locality, next.country].filter(Boolean).join(", "), dateStr].filter(Boolean).join(" · ");
+    $("raceMeta").textContent = [next.circuit_name, [next.locality, next.country].filter(Boolean).join(", "), dateStr].filter(Boolean).join(", ");
 
     const target = new Date(next.race_date + "T" + (next.race_time_utc || "12:00:00Z"));
     const el = $("countdown");
@@ -138,7 +138,7 @@
     };
 
     const stats = `
-      <dl class="f1-stats f1-stats-lg">
+      <dl class="stats f1-stats-lg">
         <div><dt>Winner hit rate</dt><dd>${fmt(x.winner_hit_rate, "%")}</dd></div>
         <div><dt>Podium, any order</dt><dd>${fmt(x.podium_hit_rate, "%")}</dd></div>
         <div><dt>Avg. position error</dt><dd>${fmt(x.mae_positions)}</dd></div>
@@ -181,8 +181,8 @@
     } catch (err) {
       console.error(err);
       $("raceName").textContent = "Next race";
-      $("raceMeta").textContent = "Couldn't load the race data right now.";
-      $("status").textContent = "Couldn't load the prediction. Try again in a bit.";
+      $("raceMeta").textContent = "Couldn’t load the race data right now.";
+      $("status").textContent = "Couldn’t load the prediction. Try again in a bit.";
       $("status").classList.add("err");
     }
   }
@@ -195,7 +195,7 @@
       renderAccuracy(summary, vs, races);
     } catch (e) {
       console.error(e);
-      $("accuracyWrap").innerHTML = `<p class="status-line">The backtest results aren't available right now.</p>`;
+      $("accuracyWrap").innerHTML = `<p class="status-line">The backtest results aren’t available right now.</p>`;
     }
   }
 

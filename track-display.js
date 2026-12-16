@@ -2,7 +2,7 @@
  * Track display — a Ridge Racer Type 4 style "course preview".
  *
  * A fixed diamond of dots (an isometric patch of ground). A car drives round the circuit and
- * the diamond always shows the ground around it: the dots never move, they only rise and turn orange
+ * the diamond always shows the ground around it: the dots never move, they only rise and turn red
  * where the road currently runs underneath them, and sink back to black once it has passed.
  * The whole circuit is drawn faintly over the grid, with a dot showing where the car is.
  *
@@ -26,10 +26,10 @@
     overlay: true         // draw the track layout over the grid, with the car dot on it
   };
 
-  // colours: dots use the page's --ink; the road glows orange
-  var LOOK = { hot: [255, 106, 19], spark: [255, 214, 120],
-               ring: "#fff6dc", ringEdge: "rgba(18,18,18,.75)",
-               line: "rgba(255,246,220,.78)", lineEdge: "rgba(18,18,18,.35)" };
+  // colours: dots use the page's --ink; the road glows vermilion
+  var LOOK = { hot: [200, 69, 47], spark: [246, 178, 158],
+               ring: "#ffffff", ringEdge: "rgba(19,26,43,.75)",
+               line: "#ffffff", lineEdge: "rgba(19,26,43,.6)" };
 
   var $ = function (id) { return document.getElementById(id); };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };

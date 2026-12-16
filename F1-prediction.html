@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
-    <meta name="theme-color" content="#ebe5dc">
+    <meta name="theme-color" content="#2b4731">
     <meta name="color-scheme" content="light">
-    <title>F1 prediction model · Artuur Heidbüchel</title>
+    <title>F1 prediction model, Artuur Heidbüchel</title>
     <meta name="description" content="Live predictions and backtest results from an XGBoost model that predicts Formula 1 race results.">
     <link rel="canonical" href="https://artuurheidbuchel.github.io/F1-prediction.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://artuurheidbuchel.github.io/F1-prediction.html">
-    <meta property="og:title" content="F1 prediction model · Artuur Heidbüchel">
+    <meta property="og:title" content="F1 prediction model, Artuur Heidbüchel">
     <meta property="og:description" content="Live predictions and backtest results from an XGBoost model that predicts Formula 1 race results.">
     <meta property="og:image" content="https://artuurheidbuchel.github.io/images/og.jpg">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="fonts/literata-normal-wght-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/shippori-mincho-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="f1.css">
     <script src="circuits.js" defer></script>
@@ -29,26 +29,28 @@
     <a class="skip" href="#prediction">Skip to the prediction</a>
 
     <header class="bar">
-        <a class="brand" href="index.html">Artuur Heidbüchel</a>
-        <nav class="bar-nav" aria-label="Sections">
-            <a href="index.html#work">Work</a>
-            <a href="index.html#about">About</a>
-            <a href="index.html#now">Off the clock</a>
-            <a href="index.html#contact">Contact</a>
-        </nav>
+        <div class="grid">
+            <a class="brand" href="index.html">Artuur Heidbüchel</a>
+            <nav class="bar-nav" aria-label="Sections">
+                <a href="index.html#work">Work</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#now">Off the clock</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
     </header>
 
     <main>
         <!-- ============ NEXT RACE ============ -->
         <section class="f1-hero" aria-labelledby="raceName">
-            <div class="f1-hero-in">
+            <div class="grid">
                 <div class="f1-hero-text">
-                    <p class="kicker intro-in" style="--d:.05s"><a class="crumb" href="index.html#work">F1 prediction model</a> · Next race</p>
-                    <h1 class="f1-title intro-in" id="raceName" style="--d:.12s">Next race</h1>
-                    <p class="f1-meta intro-in" id="raceMeta" style="--d:.2s">Loading the schedule…</p>
-                    <dl class="f1-count intro-in" id="countdown" style="--d:.28s" aria-live="polite" hidden></dl>
+                    <p class="kind"><a class="ln" href="index.html#work">F1 prediction model</a></p>
+                    <h1 class="f1-title" id="raceName">Next race</h1>
+                    <p class="f1-meta" id="raceMeta">Loading the schedule…</p>
+                    <dl class="f1-count" id="countdown" aria-live="polite" hidden></dl>
                 </div>
-                <div class="f1-track-panel intro-in" style="--d:.2s">
+                <div class="f1-track-panel">
                     <div class="f1-track" id="trackStage" hidden>
                         <canvas id="trackCanvas" role="img" aria-label="Animated dot-matrix preview of the next circuit"></canvas>
                     </div>
@@ -58,56 +60,48 @@
 
         <!-- ============ PREDICTION ============ -->
         <section class="sec" id="prediction" aria-labelledby="prediction-h">
-            <div class="wrap">
-                <header class="sh">
-                    <h2 class="sh-title" id="prediction-h">Predicted result</h2>
-                    <p class="sh-note" id="raceNote"></p>
-                </header>
-                <div id="boardWrap">
-                    <p class="status-line" id="status">Loading the prediction…</p>
-                </div>
+            <header class="sec-head grid">
+                <h2 id="prediction-h">Predicted result</h2>
+                <p class="sec-note" id="raceNote"></p>
+            </header>
+            <div id="boardWrap">
+                <p class="status-line" id="status">Loading the prediction…</p>
             </div>
         </section>
 
         <!-- ============ ACCURACY ============ -->
         <section class="sec" id="accuracy" aria-labelledby="accuracy-h">
-            <div class="wrap">
-                <header class="sh">
-                    <h2 class="sh-title" id="accuracy-h">Model accuracy</h2>
-                    <p class="sh-note" id="accuracyMeta"></p>
-                </header>
-                <div id="accuracyWrap">
-                    <p class="status-line">Loading the backtest results…</p>
-                </div>
+            <header class="sec-head grid">
+                <h2 id="accuracy-h">Model accuracy</h2>
+                <p class="sec-note" id="accuracyMeta"></p>
+            </header>
+            <div id="accuracyWrap">
+                <p class="status-line">Loading the backtest results…</p>
             </div>
         </section>
 
         <!-- ============ METHOD ============ -->
-        <section class="sec sec-sand" id="method" aria-labelledby="method-h">
-            <div class="wrap">
-                <header class="sh">
-                    <h2 class="sh-title" id="method-h">What it looks at</h2>
-                </header>
-                <div class="method">
-                    <div class="method-text">
-                        <p class="lead">An XGBoost model trained on past race results and qualifying times.</p>
-                        <p class="body">Every race is predicted using only the races before it, and compared against two naive
-                            guesses: the starting grid and the championship order. It doesn't know about weather or
-                            reliability, and grid penalties given after qualifying aren't applied.</p>
-                        <p class="proj-links">
-                            <a class="ln" href="https://github.com/ArtuurHeidbuchel/F1-Prediction-Model" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a>
-                            <a class="ln" href="index.html#work">Back to the home page</a>
-                        </p>
-                    </div>
-                    <div class="weights-col">
-                        <p class="col-lbl">Most important inputs</p>
-                        <ol class="weights" id="weightsDisplay"></ol>
-                    </div>
+        <section class="sec sec-blue" id="method" aria-labelledby="method-h">
+            <header class="sec-head grid">
+                <h2 id="method-h">What it looks at</h2>
+            </header>
+            <div class="method grid">
+                <div class="method-text">
+                    <p class="lead">An XGBoost model trained on past race results and qualifying times.</p>
+                    <p>Every race is predicted using only the races before it, and compared against two naive
+                        guesses: the starting grid and the championship order. It doesn’t know about weather or
+                        reliability, and grid penalties given after qualifying aren’t applied.</p>
+                    <p class="links">
+                        <a class="ln" href="https://github.com/ArtuurHeidbuchel/F1-Prediction-Model" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                        <a class="ln" href="index.html#work">Back to the home page</a>
+                    </p>
+                </div>
+                <div class="weights-col">
+                    <h3 class="label">Most important inputs</h3>
+                    <ol class="weights" id="weightsDisplay"></ol>
                 </div>
             </div>
         </section>
     </main>
-
-    <div class="signature" aria-hidden="true"><span>Artuur Heidbüchel</span></div>
 </body>
 </html>
