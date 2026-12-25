@@ -364,14 +364,18 @@
 
     // the screen in the room shows the results too, so they are loaded straight away
     (function () {
-        getText(F1 + 'backtest_races.csv')
-            .then(function (csv) {
+        function load(url) {
+            return getText(url).then(function (csv) {
                 var races = parseCSV(csv).filter(function (r) { return xgboost(r) && r.actual_winner && +r.mae_positions > 0; })
                     .sort(function (a, b) { return a.season - b.season || a.round - b.round; });
                 if (!races.length) throw new Error('no races');
                 desk.show(races);
                 drawRaces(races);
-            })
+            });
+        }
+        // backtest_races.csv next to this page is a saved copy, for when GitHub can't be reached
+        load(F1 + 'backtest_races.csv')
+            .catch(function (err) { console.warn('F1 races, using the saved copy:', err.message); return load('backtest_races.csv'); })
             .catch(function (err) {
                 console.warn('F1 races:', err.message);
                 $('#races-msg').textContent = 'The race results couldn’t be loaded. They are on the live predictions page.';
@@ -539,6 +543,24 @@
         if ('IntersectionObserver' in window) new IntersectionObserver(function (entries) {
             if (!entries[0].isIntersecting) v.pause(); else if (wanted) play();
         }, { threshold: 0.35 }).observe(v);
+    })();
+
+    // on a phone the desk shows one monitor at a time; the buttons under it slide to either one
+    (function deskTabs() {
+        var view = $('.desk-view'), tabs = $('#desk-tabs'), buttons = $$('button', tabs);
+        function end() { return view.scrollWidth - view.clientWidth; }
+        function mark() {
+            var film = end() > 1 && view.scrollLeft > end() / 2;
+            buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', String(film === (i === 1))); });
+            $('#work').classList.toggle('film-shown', film);
+        }
+        buttons.forEach(function (b, i) {
+            b.addEventListener('click', function () { view.scrollTo({ left: i ? end() : 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+        });
+        view.addEventListener('scroll', mark, { passive: true });
+        window.addEventListener('resize', mark);
+        tabs.hidden = false;
+        mark();
     })();
 
     (function copyAddress() {

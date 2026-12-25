@@ -8,12 +8,12 @@
     <meta name="theme-color" content="#2b4731">
     <meta name="color-scheme" content="light">
     <title>Artuur Heidbüchel</title>
-    <meta name="description" content="Artuur Heidbüchel, third-year computer science student at UHasselt, mostly interested in security and privacy.">
+    <meta name="description" content="Artuur Heidbüchel, third-year computer science student at UHasselt, interested in keeping older hardware and software useful.">
     <link rel="canonical" href="https://artuurheidbuchel.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://artuurheidbuchel.github.io/">
     <meta property="og:title" content="Artuur Heidbüchel">
-    <meta property="og:description" content="Third-year computer science student at UHasselt, mostly interested in security and privacy.">
+    <meta property="og:description" content="Third-year computer science student at UHasselt, interested in keeping older hardware and software useful.">
     <meta property="og:image" content="https://artuurheidbuchel.github.io/images/og.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -122,6 +122,11 @@
                     </figure>
                 </div>
             </div>
+            <!-- phones show one monitor at a time: these name both and slide the desk to either -->
+            <div class="desk-tabs" id="desk-tabs" role="group" aria-label="Project on screen" hidden>
+                <button type="button" aria-pressed="true">F1 model</button>
+                <button type="button" aria-pressed="false">Computer Graphics</button>
+            </div>
             <div class="races-read" id="races-read" hidden>
                 <p class="rr-line"><span class="rr-name" id="rr-name"></span><span>Off by <b id="rr-err"></b></span></p>
                 <p class="rr-line">
@@ -135,7 +140,7 @@
                 <div class="own">
                     <!--
                         One row per project. To add one, copy an <li> and change the link, name, kind, line and tools;
-                        the details belong in the project's README. A row without a link is fine too, see the last one.
+                        the details belong in the project's README.
                     -->
                     <h3 class="list-h" id="own-h">Projects</h3>
                     <ul class="projects" aria-labelledby="own-h">
@@ -148,10 +153,6 @@
                             <div class="p-name"><h4><a href="https://github.com/ArtuurHeidbuchel/Computer-Graphics-Project-2026" target="_blank" rel="noopener noreferrer">Computer Graphics project</a></h4><p class="kind">Team project, 2026</p></div>
                             <p class="p-line">A model follows a Bézier curve through a 3D scene, with our own lighting, post-processing and chroma keying.</p>
                             <div class="p-more"><p class="s">C++, OpenGL</p><p class="links"><span class="ln" aria-hidden="true">GitHub</span></p></div>
-                        </li>
-                        <li>
-                            <div class="p-name"><h4>In progress</h4><p class="kind">Team project</p></div>
-                            <p class="p-line">A team project for this academic year. It goes up here once it’s finished.</p>
                         </li>
                     </ul>
                 </div>
@@ -176,8 +177,8 @@
             </header>
             <div class="about grid reveal">
                 <div class="about-text">
-                    <p class="lead">I’m in my third bachelor year of computer science at UHasselt. Security is what interests me most: why software breaks, and how to write it so it doesn’t.</p>
-                    <p>I haven’t done dedicated security work yet, but that’s where I want to go. Outside of uni it’s mostly films and music. I also follow F1, and I read when I find the time.</p>
+                    <p class="lead">I’m in my third bachelor year of computer science at UHasselt. I like keeping older hardware and software in use for as long as it can still do its job.</p>
+                    <p>I’m also interested in security. Outside of uni it’s mostly films and music. I also follow F1, and I read when I find the time.</p>
                 </div>
                 <dl class="spec spec-side">
                     <div><dt>Studying</dt><dd>Computer Science, 3rd bachelor, UHasselt</dd></div>
@@ -243,24 +244,6 @@
                     </ul>
                 </section>
             </div></div>
-        </section>
-
-        <!-- ============ THINGS I SUPPORT ============ -->
-        <section class="sec" id="support" aria-labelledby="support-h">
-            <header class="sec-head grid reveal">
-                <h2 id="support-h">Things I support</h2>
-                <p class="sec-note">Software and sites I use and would recommend.</p>
-            </header>
-            <ul class="support grid reveal">
-                <li><a href="https://www.mozilla.org/firefox" target="_blank" rel="noopener noreferrer">Firefox</a><span>Browser that isn’t built on Chromium</span></li>
-                <li><a href="https://ublockorigin.com/" target="_blank" rel="noopener noreferrer">uBlock Origin</a><span>Ad and tracker blocker</span></li>
-                <li><a href="https://fedoraproject.org/" target="_blank" rel="noopener noreferrer">Fedora</a><span>Linux distribution</span></li>
-                <li><a href="https://archive.org/" target="_blank" rel="noopener noreferrer">Internet Archive</a><span>Home of the Wayback Machine</span></li>
-                <li><a href="https://www.videolan.org/" target="_blank" rel="noopener noreferrer">VLC</a><span>Media player that opens every file</span></li>
-                <li><a href="https://www.reddit.com/r/AskHistorians/" target="_blank" rel="noopener noreferrer">AskHistorians</a><span>History questions with sourced answers</span></li>
-                <li><a href="https://www.qbittorrent.org/" target="_blank" rel="noopener noreferrer">qBittorrent</a><span>Open-source torrent client</span></li>
-                <li><a href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer">Anki</a><span>Flashcards with spaced repetition</span></li>
-            </ul>
         </section>
 
         <!-- ============ CONTACT ============

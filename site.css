@@ -329,13 +329,6 @@ h3 { font: 500 var(--t0)/24px var(--sans); }
 .cards .cards-msg { width: calc(.46 * var(--u)); height: calc(var(--tall) * var(--u)); display: flex; align-items: flex-end; padding-bottom: 16px; font: 400 var(--t-1)/20px var(--sans); color: var(--ink-2); }
 #book .cards-msg { width: calc(.147 * var(--u)); }
 
-/* ---------- things I support ---------- */
-.support { row-gap: 32px; }
-.support li { grid-column: span 3; }
-.support a { display: block; font: 500 var(--t0)/24px var(--sans); transition: color .2s; }
-.support a:hover { color: var(--accent); }
-.support span { display: block; margin-top: 4px; padding-right: 16px; font: 400 var(--t-1)/20px var(--sans); color: var(--ink-2); text-wrap: balance; }
-
 /* ---------- contact, colophon ---------- */
 /* the end of the evening */
 #contact .name { font-size: clamp(var(--t5), 6vw, 5.364rem); }
@@ -366,7 +359,6 @@ h3 { font: 500 var(--t0)/24px var(--sans); }
     .spec-side { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; column-gap: var(--gut); }
     .work-h { top: 32px; font-size: var(--t4); line-height: 48px; }
     .about { row-gap: 48px; }
-    .support li { grid-column: span 6; }
 }
 @media (max-width: 1279px) { .shelf-head .s { display: none; } }
 @media (max-width: 899px) {
@@ -402,8 +394,6 @@ h3 { font: 500 var(--t0)/24px var(--sans); }
     .spec-side { grid-template-columns: 1fr; }
     .lead { font-size: var(--t1); line-height: 32px; }
     .lead + p { margin-top: 24px; }
-    .support li { grid-column: 1 / -1; }
-    .support { row-gap: 24px; }
     .mail { font-size: min(7vw, var(--t2)); }
 }
 
@@ -430,6 +420,7 @@ h3 { font: 500 var(--t0)/24px var(--sans); }
     .p-more { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding-top: 12px; }
     .p-more .links { margin: 0; }
 }
+.desk-tabs { display: none; }
 /* one monitor at a time: the desk slides to the other one */
 @media (max-width: 699px) {
     .work { --m: 206vw; padding-bottom: 80px; }
@@ -437,6 +428,11 @@ h3 { font: 500 var(--t0)/24px var(--sans); }
     .desk-view { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .desk { width: calc(.4522 * var(--m)); scroll-snap-align: start; }
     .desk-right { width: calc(.4522 * var(--m) + 1px); scroll-snap-align: end; }
+    .desk-tabs { display: flex; gap: 24px; margin: 12px var(--mar) 0; }
+    .desk-tabs button { padding: 10px 0; color: var(--ink-2); font: 500 var(--t-1)/24px var(--sans); border-bottom: 2px solid transparent; }
+    .desk-tabs [aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
+    .races-read { margin-top: 12px; }
+    .film-shown .races-read { display: none; }
     .lists { margin-top: 32px; row-gap: 48px; }
     .projects li { padding: 24px 0 23px; }
 }
