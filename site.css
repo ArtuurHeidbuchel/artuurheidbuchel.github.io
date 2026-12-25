@@ -195,17 +195,33 @@ h3 { font: 500 var(--t0)/24px var(--sans); }
 .desk-right img, .desk-right .monitor { margin-left: 1px; }
 
 /* one row per project; the whole row leads to its repository */
-.projects { margin: 64px var(--mar) 0; border-top: 1px solid var(--line); }
+.projects { border-top: 1px solid var(--line); }
 .projects li { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; padding: 28px 0 27px; border-bottom: 1px solid var(--line); }
 .p-name { grid-column: span 4; }
-.p-name h3 { font: 400 var(--t2)/36px var(--serif); letter-spacing: -.02em; transition: color .2s; }
-.p-name h3 a::after { content: ''; position: absolute; inset: 0; }
-.p-line { grid-column: span 5; padding-top: 5px; text-wrap: pretty; }
-.p-more { grid-column: span 3; padding-top: 9px; }
+.p-name h4 { margin: 0; font: 400 var(--t1)/32px var(--serif); letter-spacing: -.02em; transition: color .2s; }
+.p-name h4 a::after { content: ''; position: absolute; inset: 0; }
+.p-line { grid-column: span 5; padding-top: 3px; text-wrap: pretty; }
+.p-more { grid-column: span 3; padding-top: 7px; }
 .p-more .links { margin-top: 8px; gap: 4px 24px; }
+.p-more .links:first-child { margin-top: -2px; }
 .p-more a { position: relative; z-index: 1; }
-.projects li:has(h3 a:hover) h3 { color: var(--accent); }
-.projects li:has(h3 a:hover) span.ln { color: var(--accent); text-decoration-color: currentColor; }
+.projects li:has(h4 a:hover) h4 { color: var(--accent); }
+.projects li:has(h4 a:hover) span.ln { color: var(--accent); text-decoration-color: currentColor; }
+
+/* contributions on the left, own projects on the right */
+.lists { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 64px var(--gut); margin: 64px var(--mar) 0; }
+.own, .oss { grid-column: 1 / -1; }
+.list-h { margin-bottom: 16px; font: 400 var(--t2)/36px var(--serif); letter-spacing: -.02em; }
+@media (min-width: 1080px) {
+    .oss { grid-column: 1 / span 3; grid-row: 1; }
+    .own { grid-column: 4 / -1; grid-row: 1; }
+    .own .projects li { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+    .own .p-name { grid-column: span 3; }
+    .own .p-line { grid-column: span 4; }
+    .own .p-more { grid-column: span 2; }
+    .oss .projects li { display: block; }
+    .oss .p-line { padding-top: 12px; }
+}
 
 /* particulars: a label above each entry */
 .spec { display: grid; row-gap: 24px; }
@@ -349,8 +365,6 @@ h3 { font: 500 var(--t0)/24px var(--sans); }
     .about-text { grid-column: 1 / -1; }
     .spec-side { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; column-gap: var(--gut); }
     .work-h { top: 32px; font-size: var(--t4); line-height: 48px; }
-    .p-name h3 { font-size: var(--t1); line-height: 32px; }
-    .p-more { padding-top: 7px; }
     .about { row-gap: 48px; }
     .support li { grid-column: span 6; }
 }
@@ -423,7 +437,7 @@ h3 { font: 500 var(--t0)/24px var(--sans); }
     .desk-view { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .desk { width: calc(.4522 * var(--m)); scroll-snap-align: start; }
     .desk-right { width: calc(.4522 * var(--m) + 1px); scroll-snap-align: end; }
-    .projects { margin-top: 32px; }
+    .lists { margin-top: 32px; row-gap: 48px; }
     .projects li { padding: 24px 0 23px; }
 }
 

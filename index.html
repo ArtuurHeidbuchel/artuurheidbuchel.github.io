@@ -130,26 +130,43 @@
                 </p>
             </div>
 
-            <!--
-                One row per project. To add one, copy an <li> and change the link, name, kind, line and tools;
-                the details belong in the project's README. A row without a link is fine too, see the last one.
-            -->
-            <ul class="projects">
-                <li>
-                    <div class="p-name"><h3><a href="https://github.com/ArtuurHeidbuchel/F1-Prediction-Model" target="_blank" rel="noopener noreferrer">F1 prediction model</a></h3><p class="kind">Personal project</p></div>
-                    <p class="p-line">Predicts the next Grand Prix from past results and qualifying times, then scores itself after every race.</p>
-                    <div class="p-more"><p class="s">Python, XGBoost, GitHub Actions</p><p class="links"><span class="ln" aria-hidden="true">GitHub</span><a class="ln" href="F1-prediction.html">Live predictions</a></p></div>
-                </li>
-                <li>
-                    <div class="p-name"><h3><a href="https://github.com/ArtuurHeidbuchel/Computer-Graphics-Project-2026" target="_blank" rel="noopener noreferrer">Computer Graphics project</a></h3><p class="kind">Team project, 2026</p></div>
-                    <p class="p-line">A model follows a Bézier curve through a 3D scene, with our own lighting, post-processing and chroma keying.</p>
-                    <div class="p-more"><p class="s">C++, OpenGL</p><p class="links"><span class="ln" aria-hidden="true">GitHub</span></p></div>
-                </li>
-                <li>
-                    <div class="p-name"><h3>In progress</h3><p class="kind">Team project</p></div>
-                    <p class="p-line">A team project for this academic year. It goes up here once it’s finished.</p>
-                </li>
-            </ul>
+            <!-- side by side on a wide screen, contributions on the left; stacked with the projects first below that -->
+            <div class="lists">
+                <div class="own">
+                    <!--
+                        One row per project. To add one, copy an <li> and change the link, name, kind, line and tools;
+                        the details belong in the project's README. A row without a link is fine too, see the last one.
+                    -->
+                    <h3 class="list-h" id="own-h">Projects</h3>
+                    <ul class="projects" aria-labelledby="own-h">
+                        <li>
+                            <div class="p-name"><h4><a href="https://github.com/ArtuurHeidbuchel/F1-Prediction-Model" target="_blank" rel="noopener noreferrer">F1 prediction model</a></h4><p class="kind">Personal project</p></div>
+                            <p class="p-line">Predicts the next Grand Prix from past results and qualifying times, then scores itself after every race.</p>
+                            <div class="p-more"><p class="s">Python, XGBoost, GitHub Actions</p><p class="links"><span class="ln" aria-hidden="true">GitHub</span><a class="ln" href="F1-prediction.html">Live predictions</a></p></div>
+                        </li>
+                        <li>
+                            <div class="p-name"><h4><a href="https://github.com/ArtuurHeidbuchel/Computer-Graphics-Project-2026" target="_blank" rel="noopener noreferrer">Computer Graphics project</a></h4><p class="kind">Team project, 2026</p></div>
+                            <p class="p-line">A model follows a Bézier curve through a 3D scene, with our own lighting, post-processing and chroma keying.</p>
+                            <div class="p-more"><p class="s">C++, OpenGL</p><p class="links"><span class="ln" aria-hidden="true">GitHub</span></p></div>
+                        </li>
+                        <li>
+                            <div class="p-name"><h4>In progress</h4><p class="kind">Team project</p></div>
+                            <p class="p-line">A team project for this academic year. It goes up here once it’s finished.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="oss">
+                    <!-- Contributions to other people's projects, newest first. One line each: the pull request has the details. -->
+                    <h3 class="list-h" id="oss-h">Open source</h3>
+                    <ul class="projects" aria-labelledby="oss-h">
+                        <li>
+                            <div class="p-name"><h4><a href="https://github.com/jkcoxson/idevice/pull/156" target="_blank" rel="noopener noreferrer">idevice</a></h4><p class="kind">Rust library for iOS devices</p></div>
+                            <p class="p-line">Fixed connecting to iOS 4 devices with OpenSSL 4.</p>
+                            <div class="p-more"><p class="links"><span class="ln" aria-hidden="true">Pull request</span></p></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </section>
 
         <!-- ============ ABOUT ============ -->
